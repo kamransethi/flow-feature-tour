@@ -4,8 +4,8 @@ Welcome to Flow, a visual Markdown editor that lives inside your IDE. This works
 
 ## Open the tour in Flow
 
-- In VS Code, run **Flow: Open feature tour** from the Command Palette. Flow copies the bundled tour into a folder in your user data (missing files only, so your edits survive) and opens it in a new IDE window.
-- Or open this `samples/feature-tour` folder as your workspace in the cloned repository.
+- In VS Code, run **Flow: Open feature tour** from the Command Palette or from the editor's `⋯` menu (the entry just above **About Flow**). Flow downloads the latest tour from this repository and opens it in a new IDE window. Every run downloads a fresh copy and replaces the previous one, so edits you make to the downloaded tour are not kept.
+- Or clone this repository and open its folder as your workspace in VS Code.
 - Start with [[01_welcome_to_flow|Welcome to Flow]], then work through the chapters below in any order.
 
 ## Tour map
@@ -45,7 +45,7 @@ Flow is WYSIWYG on the surface and plain Markdown underneath. Type Markdown dire
 
 - **Frontmatter** at the top of a note carries a title, icon, tags, status and other properties.
 - **Wikilinks** connect notes (`[[01_welcome_to_flow|Welcome to Flow]]`); **tags** like #flow #feature-tour and **backlinks** feed the knowledge graph.
-- **Images and diagrams** use ordinary Markdown links: `![Order pipeline](02_diagrams/media/01_mermaid_order_pipeline.mmd)` renders a picture, a diagram file or a live form depending on the file extension.
+- **Links and previews**: `[text](path)` is always an ordinary Markdown link. A standalone `![alt](path)` on its own line previews a supported file in place — Word, PowerPoint, PDF, HTML, spreadsheet grids (`.xlsx`, `.csv`, `.tsv`), Mermaid, D2, Graphviz, Excalidraw, BPMN, DMN, forms, OpenFlowKit and `.openflow.json` — while unsupported files fall back to a plain link. Ordinary images (`.png`, `.jpg`, `.svg` and so on) stay images; `![alt](path)` written inside a sentence also falls back to a link.
 - **Attachments** can be embedded with `![[03_yosemite_brochure.pdf]]` or linked as ordinary files.
 - **AI and agents** are opt-in; open **Flow: Open settings** to connect an IDE agent or local model, or explore the graph and exports without leaving your workspace.
 

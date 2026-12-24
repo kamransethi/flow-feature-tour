@@ -28,7 +28,7 @@ The model declares two views: **Services: Meridian Commerce Platform** (containe
 
 ## Good to know
 
-- A `.ofk` file holds one model. Embed it with image syntax, or link it alone on a line as `[Platform](media/03_openflowkit_platform.ofk)`, and Flow renders its first view.
+- A `.ofk` file holds one model. Embed it with image syntax as `![Platform](media/03_openflowkit_platform.ofk)` and Flow renders its first view; `[Platform](media/03_openflowkit_platform.ofk)` on its own line stays an ordinary link.
 - Use `%% ofk 1` at the top of the file, declare a `model { … }` section and list one or more `views { … }`.
 - Icons come from the built-in icon sets such as `tabler/user`, `tabler/terminal-2` and `tech/react`.
 - An `.openflow.json` document opens in the OpenFlowKit canvas in its own tab, with all network features removed.
