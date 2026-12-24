@@ -1,0 +1,136 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1120" height="640" viewBox="0 0 1120 640" role="img" aria-label="Meridian Commerce system context">
+  <defs>
+    <linearGradient id="platform" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#eff6ff"/>
+      <stop offset="1" stop-color="#eef2ff"/>
+    </linearGradient>
+    <marker id="arrow" markerWidth="10" markerHeight="10" refX="8" refY="5" orient="auto">
+      <path d="M0,0 L10,5 L0,10 z" fill="#64748b"/>
+    </marker>
+    <filter id="shadow" x="-10%" y="-10%" width="120%" height="130%">
+      <feDropShadow dx="0" dy="3" stdDeviation="4" flood-color="#0f172a" flood-opacity="0.10"/>
+    </filter>
+    <style>
+      .title { font: 700 24px "Segoe UI", Arial, sans-serif; fill: #0f172a; }
+      .subtitle { font: 400 13px "Segoe UI", Arial, sans-serif; fill: #64748b; }
+      .group { font: 700 11px "Segoe UI", Arial, sans-serif; letter-spacing: .08em; fill: #64748b; }
+      .name { font: 700 14px "Segoe UI", Arial, sans-serif; fill: #0f172a; }
+      .desc { font: 400 11px "Segoe UI", Arial, sans-serif; fill: #475569; }
+      .pill { font: 600 11px "Segoe UI", Arial, sans-serif; fill: #1e3a8a; }
+      .edge { font: 400 10px "Segoe UI", Arial, sans-serif; fill: #475569; }
+      .legend { font: 400 11px "Segoe UI", Arial, sans-serif; fill: #64748b; }
+    </style>
+  </defs>
+
+  <rect width="1120" height="640" fill="#f8fafc"/>
+  <text x="36" y="46" class="title">Meridian Commerce — system context</text>
+  <text x="36" y="68" class="subtitle">Who uses the platform, and which external services it depends on</text>
+
+  <text x="36" y="112" class="group">PEOPLE</text>
+  <text x="420" y="112" class="group">SYSTEM</text>
+  <text x="806" y="112" class="group">EXTERNAL SYSTEMS</text>
+
+  <!-- People -->
+  <g filter="url(#shadow)">
+    <rect x="36" y="132" width="220" height="96" rx="14" fill="#fff7ed" stroke="#fb923c" stroke-width="1.5"/>
+    <circle cx="66" cy="164" r="12" fill="#fdba74"/>
+    <path d="M52 195c4-16 24-16 28 0" fill="none" stroke="#ea580c" stroke-width="2" stroke-linecap="round"/>
+    <text x="92" y="164" class="name">Customer</text>
+    <text x="56" y="196" class="desc">Browses, buys and tracks orders</text>
+  </g>
+  <g filter="url(#shadow)">
+    <rect x="36" y="252" width="220" height="96" rx="14" fill="#fff7ed" stroke="#fb923c" stroke-width="1.5"/>
+    <circle cx="66" cy="284" r="12" fill="#fdba74"/>
+    <path d="M52 315c4-16 24-16 28 0" fill="none" stroke="#ea580c" stroke-width="2" stroke-linecap="round"/>
+    <text x="92" y="284" class="name">Support agent</text>
+    <text x="56" y="316" class="desc">Edits and refunds orders</text>
+  </g>
+  <g filter="url(#shadow)">
+    <rect x="36" y="372" width="220" height="96" rx="14" fill="#fff7ed" stroke="#fb923c" stroke-width="1.5"/>
+    <circle cx="66" cy="404" r="12" fill="#fdba74"/>
+    <path d="M52 435c4-16 24-16 28 0" fill="none" stroke="#ea580c" stroke-width="2" stroke-linecap="round"/>
+    <text x="92" y="404" class="name">Platform engineer</text>
+    <text x="56" y="436" class="desc">Deploys and monitors the stack</text>
+  </g>
+
+  <!-- Platform -->
+  <g filter="url(#shadow)">
+    <rect x="420" y="132" width="320" height="336" rx="18" fill="url(#platform)" stroke="#6366f1" stroke-width="1.8"/>
+    <text x="446" y="168" class="name">Meridian Commerce Platform</text>
+    <text x="446" y="188" class="desc">Storefront, checkout, orders and fulfilment</text>
+    <g>
+      <rect x="446" y="214" width="128" height="34" rx="17" fill="#dbeafe" stroke="#60a5fa"/>
+      <text x="510" y="236" text-anchor="middle" class="pill">Storefront</text>
+      <rect x="586" y="214" width="128" height="34" rx="17" fill="#ede9fe" stroke="#a78bfa"/>
+      <text x="650" y="236" text-anchor="middle" class="pill">API gateway</text>
+      <rect x="446" y="260" width="128" height="34" rx="17" fill="#e0e7ff" stroke="#818cf8"/>
+      <text x="510" y="282" text-anchor="middle" class="pill">Checkout</text>
+      <rect x="586" y="260" width="128" height="34" rx="17" fill="#e0e7ff" stroke="#818cf8"/>
+      <text x="650" y="282" text-anchor="middle" class="pill">Orders</text>
+      <rect x="446" y="306" width="128" height="34" rx="17" fill="#e0e7ff" stroke="#818cf8"/>
+      <text x="510" y="328" text-anchor="middle" class="pill">Catalogue</text>
+      <rect x="586" y="306" width="128" height="34" rx="17" fill="#e0e7ff" stroke="#818cf8"/>
+      <text x="650" y="328" text-anchor="middle" class="pill">Payments</text>
+      <rect x="446" y="352" width="128" height="34" rx="17" fill="#fef3c7" stroke="#fbbf24"/>
+      <text x="510" y="374" text-anchor="middle" class="pill">Event bus</text>
+      <rect x="586" y="352" width="128" height="34" rx="17" fill="#dcfce7" stroke="#4ade80"/>
+      <text x="650" y="374" text-anchor="middle" class="pill">Data stores</text>
+    </g>
+    <text x="446" y="428" class="desc">One storefront, one order, one event bus.</text>
+    <text x="446" y="446" class="desc">Each view of this architecture shares the same model.</text>
+  </g>
+
+  <!-- External systems -->
+  <g filter="url(#shadow)">
+    <rect x="806" y="132" width="270" height="72" rx="14" fill="#ffffff" stroke="#94a3b8" stroke-width="1.5"/>
+    <rect x="806" y="132" width="6" height="72" rx="3" fill="#14b8a6"/>
+    <text x="830" y="160" class="name">Payment provider</text>
+    <text x="830" y="181" class="desc">Card authorisation, capture and refunds</text>
+  </g>
+  <g filter="url(#shadow)">
+    <rect x="806" y="220" width="270" height="72" rx="14" fill="#ffffff" stroke="#94a3b8" stroke-width="1.5"/>
+    <rect x="806" y="220" width="6" height="72" rx="3" fill="#14b8a6"/>
+    <text x="830" y="248" class="name">Tax engine</text>
+    <text x="830" y="269" class="desc">VAT and sales tax by destination</text>
+  </g>
+  <g filter="url(#shadow)">
+    <rect x="806" y="308" width="270" height="72" rx="14" fill="#ffffff" stroke="#94a3b8" stroke-width="1.5"/>
+    <rect x="806" y="308" width="6" height="72" rx="3" fill="#14b8a6"/>
+    <text x="830" y="336" class="name">Carrier network</text>
+    <text x="830" y="357" class="desc">Labels, tracking and delivery updates</text>
+  </g>
+  <g filter="url(#shadow)">
+    <rect x="806" y="396" width="270" height="72" rx="14" fill="#ffffff" stroke="#94a3b8" stroke-width="1.5"/>
+    <rect x="806" y="396" width="6" height="72" rx="3" fill="#14b8a6"/>
+    <text x="830" y="424" class="name">Email &amp; push</text>
+    <text x="830" y="445" class="desc">Transactional message delivery</text>
+  </g>
+
+  <!-- Connections: people to platform -->
+  <path d="M256 180 C330 180 350 220 420 235" fill="none" stroke="#64748b" stroke-width="1.6" marker-end="url(#arrow)"/>
+  <text x="292" y="176" class="edge">browses and buys</text>
+  <path d="M256 300 L420 300" fill="none" stroke="#64748b" stroke-width="1.6" marker-end="url(#arrow)"/>
+  <text x="296" y="292" class="edge">supports orders</text>
+  <path d="M256 420 C330 420 350 382 420 365" fill="none" stroke="#64748b" stroke-width="1.6" marker-end="url(#arrow)"/>
+  <text x="280" y="444" class="edge">deploys</text>
+
+  <!-- Connections: platform to externals -->
+  <path d="M740 200 C770 200 776 168 806 168" fill="none" stroke="#64748b" stroke-width="1.6" marker-end="url(#arrow)"/>
+  <path d="M740 268 L806 256" fill="none" stroke="#64748b" stroke-width="1.6" marker-end="url(#arrow)"/>
+  <path d="M740 350 C770 350 776 344 806 344" fill="none" stroke="#64748b" stroke-width="1.6" marker-end="url(#arrow)"/>
+  <path d="M740 390 C770 416 776 432 806 432" fill="none" stroke="#64748b" stroke-width="1.6" marker-end="url(#arrow)"/>
+  <text x="748" y="160" class="edge">authorize</text>
+  <text x="750" y="246" class="edge">tax quote</text>
+  <text x="748" y="338" class="edge">book delivery</text>
+  <text x="750" y="420" class="edge">send messages</text>
+
+  <!-- Legend -->
+  <line x1="36" y1="572" x2="1084" y2="572" stroke="#e2e8f0"/>
+  <rect x="36" y="590" width="14" height="14" rx="4" fill="#fff7ed" stroke="#fb923c"/>
+  <text x="58" y="601" class="legend">Person</text>
+  <rect x="126" y="590" width="14" height="14" rx="4" fill="#eff6ff" stroke="#6366f1"/>
+  <text x="148" y="601" class="legend">System in scope</text>
+  <rect x="270" y="590" width="14" height="14" rx="4" fill="#ffffff" stroke="#94a3b8"/>
+  <text x="292" y="601" class="legend">External dependency</text>
+  <text x="1084" y="601" text-anchor="end" class="legend">Also kept as editable Draw.io XML in 12_drawio_system_context.drawio</text>
+</svg>

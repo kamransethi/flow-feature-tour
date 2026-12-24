@@ -1,0 +1,49 @@
+digraph ReleasePipeline {
+  rankdir=LR;
+  graph [
+    fontname="Segoe UI",
+    fontsize=16,
+    labelloc="t",
+    label="Release pipeline — from commit to production",
+    pad="0.4",
+    nodesep="0.5",
+    ranksep="0.8",
+    bgcolor="white"
+  ];
+  node [
+    shape=box,
+    style="rounded,filled",
+    fontname="Segoe UI",
+    fontsize=11,
+    color="#94a3b8",
+    fillcolor="#f8fafc",
+    fontcolor="#0f172a",
+    penwidth=1.2
+  ];
+  edge [
+    fontname="Segoe UI",
+    fontsize=9,
+    color="#64748b",
+    fontcolor="#475569",
+    arrowsize=0.7
+  ];
+
+  commit [label="Commit pushed", shape=oval, fillcolor="#e0f2fe", color="#0284c7"];
+  build [label="Build & unit tests", fillcolor="#dbeafe", color="#3b82f6"];
+  package [label="Package artifact", fillcolor="#dbeafe", color="#3b82f6"];
+  sign [label="Sign & checksum", fillcolor="#ede9fe", color="#7c3aed"];
+  staging [label="Deploy to staging", fillcolor="#f5f3ff", color="#8b5cf6"];
+  smoke [label="Smoke tests?", shape=diamond, fillcolor="#fef3c7", color="#d97706"];
+  canary [label="Canary healthy?", shape=diamond, fillcolor="#fef3c7", color="#d97706"];
+  production [label="Production rollout", fillcolor="#dcfce7", color="#16a34a"];
+  rollback [label="Roll back & page on-call", fillcolor="#fee2e2", color="#dc2626"];
+  done [label="Release complete", shape=oval, fillcolor="#dcfce7", color="#16a34a"];
+
+  commit -> build -> package -> sign -> staging -> smoke;
+  smoke -> canary [label="pass"];
+  smoke -> rollback [label="fail", color="#dc2626", fontcolor="#b91c1c"];
+  canary -> production [label="healthy"];
+  canary -> rollback [label="5xx > 1%", color="#dc2626", fontcolor="#b91c1c"];
+  production -> done;
+  rollback -> commit [label="fix and retry", style=dashed, color="#dc2626", fontcolor="#b91c1c"];
+}

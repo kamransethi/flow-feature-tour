@@ -1,0 +1,4128 @@
+{
+  "format": "openflowkit.scene",
+  "schemaVersion": 1,
+  "id": "ab427941d4b39186bf8039a3222dcceb",
+  "name": "diagram",
+  "createdAt": "2026-12-23T22:59:41.402Z",
+  "updatedAt": "2026-12-23T22:59:41.402Z",
+  "pages": [
+    {
+      "id": "ab427941d4b39186bf8039a3222dcceb:page-1",
+      "name": "Services: Meridian Commerce Platform",
+      "diagramKind": "architecture",
+      "layers": [
+        {
+          "id": "default",
+          "name": "Default",
+          "visible": true,
+          "locked": false
+        }
+      ],
+      "nodes": [
+        {
+          "id": "dsl-1fgeaer-view-container-meridian",
+          "kind": "frame",
+          "parentId": null,
+          "layerId": "default",
+          "zIndex": 0,
+          "transform": {
+            "translation": {
+              "x": 160,
+              "y": 80
+            },
+            "rotationRadians": 0,
+            "scale": {
+              "x": 1,
+              "y": 1
+            }
+          },
+          "size": {
+            "width": 3874,
+            "height": 1324
+          },
+          "content": {
+            "label": "Services: Meridian Commerce Platform",
+            "subLabel": "Solid: direct relationship"
+          },
+          "appearance": {},
+          "ports": [],
+          "metadata": {
+            "dsl": {
+              "viewTitle": "Services: Meridian Commerce Platform",
+              "viewKey": "Solid: direct relationship",
+              "arch": {
+                "model": {
+                  "elements": [
+                    {
+                      "id": "customer",
+                      "kind": "person",
+                      "name": "Customer",
+                      "parent": null,
+                      "tags": [],
+                      "desc": "Shops, buys and tracks orders",
+                      "links": [],
+                      "icon": "tabler/user",
+                      "line": 6
+                    },
+                    {
+                      "id": "support",
+                      "kind": "person",
+                      "name": "Support agent",
+                      "parent": null,
+                      "tags": [],
+                      "desc": "Handles returns and order changes",
+                      "links": [],
+                      "icon": "tabler/headset",
+                      "line": 7
+                    },
+                    {
+                      "id": "engineer",
+                      "kind": "person",
+                      "name": "Platform engineer",
+                      "parent": null,
+                      "tags": [],
+                      "desc": "Operates and releases the platform",
+                      "links": [],
+                      "icon": "tabler/terminal-2",
+                      "line": 8
+                    },
+                    {
+                      "id": "meridian",
+                      "kind": "system",
+                      "name": "Meridian Commerce Platform",
+                      "parent": null,
+                      "tags": [],
+                      "links": [],
+                      "line": 10
+                    },
+                    {
+                      "id": "meridian.storefront",
+                      "kind": "container",
+                      "name": "Storefront",
+                      "parent": "meridian",
+                      "tags": [],
+                      "tech": "Next.js",
+                      "desc": "Product pages, cart and checkout UI",
+                      "links": [],
+                      "icon": "tech/react",
+                      "line": 11
+                    },
+                    {
+                      "id": "meridian.gateway",
+                      "kind": "container",
+                      "name": "API gateway",
+                      "parent": "meridian",
+                      "tags": [],
+                      "tech": "Envoy",
+                      "desc": "Routing, authentication and rate limits",
+                      "links": [],
+                      "line": 12
+                    },
+                    {
+                      "id": "meridian.catalogue",
+                      "kind": "container",
+                      "name": "Catalogue service",
+                      "parent": "meridian",
+                      "tags": [],
+                      "tech": "Node.js",
+                      "desc": "Products, prices and availability",
+                      "links": [],
+                      "line": 13
+                    },
+                    {
+                      "id": "meridian.checkout",
+                      "kind": "container",
+                      "name": "Checkout service",
+                      "parent": "meridian",
+                      "tags": [],
+                      "tech": "Go",
+                      "desc": "Cart validation, totals and order placement",
+                      "links": [],
+                      "line": 14
+                    },
+                    {
+                      "id": "meridian.orders",
+                      "kind": "container",
+                      "name": "Order service",
+                      "parent": "meridian",
+                      "tags": [],
+                      "tech": "Java",
+                      "desc": "Order lifecycle and fulfilment state",
+                      "links": [],
+                      "line": 15
+                    },
+                    {
+                      "id": "meridian.payments",
+                      "kind": "container",
+                      "name": "Payment service",
+                      "parent": "meridian",
+                      "tags": [],
+                      "tech": "Kotlin",
+                      "desc": "Payment intents, retries and refunds",
+                      "links": [],
+                      "line": 16
+                    },
+                    {
+                      "id": "meridian.inventory",
+                      "kind": "container",
+                      "name": "Inventory service",
+                      "parent": "meridian",
+                      "tags": [],
+                      "tech": "Go",
+                      "desc": "Stock reservations and replenishment",
+                      "links": [],
+                      "line": 17
+                    },
+                    {
+                      "id": "meridian.search",
+                      "kind": "container",
+                      "name": "Search service",
+                      "parent": "meridian",
+                      "tags": [],
+                      "tech": "OpenSearch",
+                      "desc": "Product search and recommendations",
+                      "links": [],
+                      "line": 18
+                    },
+                    {
+                      "id": "meridian.notifications",
+                      "kind": "container",
+                      "name": "Notification service",
+                      "parent": "meridian",
+                      "tags": [],
+                      "tech": "Node.js",
+                      "desc": "Email and push messages",
+                      "links": [],
+                      "line": 19
+                    },
+                    {
+                      "id": "meridian.bus",
+                      "kind": "queue",
+                      "name": "Event bus",
+                      "parent": "meridian",
+                      "tags": [],
+                      "tech": "Kafka",
+                      "desc": "Order, stock and payment events",
+                      "links": [],
+                      "line": 20
+                    },
+                    {
+                      "id": "meridian.cache",
+                      "kind": "store",
+                      "name": "Session cache",
+                      "parent": "meridian",
+                      "tags": [],
+                      "tech": "Redis",
+                      "desc": "Sessions, carts and hot product data",
+                      "links": [],
+                      "attrs": [
+                        {
+                          "value": "cylinder"
+                        }
+                      ],
+                      "line": 21
+                    },
+                    {
+                      "id": "meridian.db",
+                      "kind": "store",
+                      "name": "Commerce database",
+                      "parent": "meridian",
+                      "tags": [],
+                      "tech": "PostgreSQL",
+                      "desc": "Orders, payments and customers",
+                      "links": [],
+                      "attrs": [
+                        {
+                          "value": "cylinder"
+                        }
+                      ],
+                      "line": 22
+                    },
+                    {
+                      "id": "meridian.index",
+                      "kind": "store",
+                      "name": "Product index",
+                      "parent": "meridian",
+                      "tags": [],
+                      "tech": "OpenSearch",
+                      "desc": "Searchable product catalogue",
+                      "links": [],
+                      "attrs": [
+                        {
+                          "value": "cylinder"
+                        }
+                      ],
+                      "line": 23
+                    },
+                    {
+                      "id": "meridian.assets",
+                      "kind": "store",
+                      "name": "Media bucket",
+                      "parent": "meridian",
+                      "tags": [],
+                      "tech": "S3",
+                      "desc": "Product images and downloadable assets",
+                      "links": [],
+                      "attrs": [
+                        {
+                          "value": "cylinder"
+                        }
+                      ],
+                      "line": 24
+                    },
+                    {
+                      "id": "payments_ext",
+                      "kind": "external",
+                      "name": "Payment provider",
+                      "parent": null,
+                      "tags": [],
+                      "desc": "Card authorisation, capture and refunds",
+                      "links": [],
+                      "icon": "tabler/credit-card",
+                      "line": 27
+                    },
+                    {
+                      "id": "delivery_ext",
+                      "kind": "external",
+                      "name": "Carrier network",
+                      "parent": null,
+                      "tags": [],
+                      "desc": "Labels, tracking and delivery updates",
+                      "links": [],
+                      "icon": "tabler/truck-delivery",
+                      "line": 28
+                    },
+                    {
+                      "id": "email_ext",
+                      "kind": "external",
+                      "name": "Email and push",
+                      "parent": null,
+                      "tags": [],
+                      "desc": "Transactional message delivery",
+                      "links": [],
+                      "icon": "tabler/mail",
+                      "line": 29
+                    },
+                    {
+                      "id": "tax_ext",
+                      "kind": "external",
+                      "name": "Tax engine",
+                      "parent": null,
+                      "tags": [],
+                      "desc": "VAT and sales tax by destination",
+                      "links": [],
+                      "icon": "tabler/calculator",
+                      "line": 30
+                    }
+                  ],
+                  "relations": [
+                    {
+                      "id": "rel:customer->meridian.storefront",
+                      "from": "customer",
+                      "to": "meridian.storefront",
+                      "tags": [],
+                      "label": "browses and buys",
+                      "line": 32
+                    },
+                    {
+                      "id": "rel:support->meridian.orders",
+                      "from": "support",
+                      "to": "meridian.orders",
+                      "tags": [],
+                      "label": "edits and refunds orders",
+                      "line": 33
+                    },
+                    {
+                      "id": "rel:engineer->meridian.gateway",
+                      "from": "engineer",
+                      "to": "meridian.gateway",
+                      "tags": [],
+                      "label": "deploys and monitors",
+                      "line": 34
+                    },
+                    {
+                      "id": "rel:meridian.storefront->meridian.gateway",
+                      "from": "meridian.storefront",
+                      "to": "meridian.gateway",
+                      "tags": [],
+                      "label": "API calls",
+                      "tech": "HTTPS / JSON",
+                      "line": 36
+                    },
+                    {
+                      "id": "rel:meridian.gateway->meridian.catalogue",
+                      "from": "meridian.gateway",
+                      "to": "meridian.catalogue",
+                      "tags": [],
+                      "label": "products",
+                      "line": 37
+                    },
+                    {
+                      "id": "rel:meridian.gateway->meridian.checkout",
+                      "from": "meridian.gateway",
+                      "to": "meridian.checkout",
+                      "tags": [],
+                      "label": "carts and checkout",
+                      "line": 38
+                    },
+                    {
+                      "id": "rel:meridian.gateway->meridian.orders",
+                      "from": "meridian.gateway",
+                      "to": "meridian.orders",
+                      "tags": [],
+                      "label": "order status",
+                      "line": 39
+                    },
+                    {
+                      "id": "rel:meridian.gateway->meridian.search",
+                      "from": "meridian.gateway",
+                      "to": "meridian.search",
+                      "tags": [],
+                      "label": "search queries",
+                      "line": 40
+                    },
+                    {
+                      "id": "rel:meridian.gateway->meridian.cache",
+                      "from": "meridian.gateway",
+                      "to": "meridian.cache",
+                      "tags": [],
+                      "label": "sessions",
+                      "line": 41
+                    },
+                    {
+                      "id": "rel:meridian.checkout->meridian.catalogue",
+                      "from": "meridian.checkout",
+                      "to": "meridian.catalogue",
+                      "tags": [],
+                      "label": "price checks",
+                      "line": 42
+                    },
+                    {
+                      "id": "rel:meridian.checkout->meridian.inventory",
+                      "from": "meridian.checkout",
+                      "to": "meridian.inventory",
+                      "tags": [],
+                      "label": "reserve stock",
+                      "line": 43
+                    },
+                    {
+                      "id": "rel:meridian.checkout->meridian.payments",
+                      "from": "meridian.checkout",
+                      "to": "meridian.payments",
+                      "tags": [],
+                      "label": "create payment",
+                      "line": 44
+                    },
+                    {
+                      "id": "rel:meridian.checkout->meridian.orders",
+                      "from": "meridian.checkout",
+                      "to": "meridian.orders",
+                      "tags": [],
+                      "label": "place order",
+                      "line": 45
+                    },
+                    {
+                      "id": "rel:meridian.checkout->tax_ext",
+                      "from": "meridian.checkout",
+                      "to": "tax_ext",
+                      "tags": [],
+                      "label": "tax quote",
+                      "tech": "REST",
+                      "line": 46
+                    },
+                    {
+                      "id": "rel:meridian.payments->payments_ext",
+                      "from": "meridian.payments",
+                      "to": "payments_ext",
+                      "tags": [],
+                      "label": "authorize and capture",
+                      "tech": "HTTPS / API",
+                      "line": 47
+                    },
+                    {
+                      "id": "rel:meridian.catalogue->meridian.db",
+                      "from": "meridian.catalogue",
+                      "to": "meridian.db",
+                      "tags": [],
+                      "label": "reads products",
+                      "line": 48
+                    },
+                    {
+                      "id": "rel:meridian.catalogue->meridian.assets",
+                      "from": "meridian.catalogue",
+                      "to": "meridian.assets",
+                      "tags": [],
+                      "label": "image URLs",
+                      "line": 49
+                    },
+                    {
+                      "id": "rel:meridian.catalogue->meridian.index",
+                      "from": "meridian.catalogue",
+                      "to": "meridian.index",
+                      "tags": [],
+                      "label": "updates index",
+                      "line": 50
+                    },
+                    {
+                      "id": "rel:meridian.search->meridian.index",
+                      "from": "meridian.search",
+                      "to": "meridian.index",
+                      "tags": [],
+                      "label": "queries",
+                      "line": 51
+                    },
+                    {
+                      "id": "rel:meridian.orders->meridian.db",
+                      "from": "meridian.orders",
+                      "to": "meridian.db",
+                      "tags": [],
+                      "label": "order state",
+                      "line": 52
+                    },
+                    {
+                      "id": "rel:meridian.orders->meridian.bus",
+                      "from": "meridian.orders",
+                      "to": "meridian.bus",
+                      "tags": [],
+                      "label": "order events",
+                      "line": 53
+                    },
+                    {
+                      "id": "rel:meridian.inventory->meridian.bus",
+                      "from": "meridian.inventory",
+                      "to": "meridian.bus",
+                      "tags": [],
+                      "label": "stock events",
+                      "line": 54
+                    },
+                    {
+                      "id": "rel:meridian.payments->meridian.bus",
+                      "from": "meridian.payments",
+                      "to": "meridian.bus",
+                      "tags": [],
+                      "label": "payment events",
+                      "line": 55
+                    },
+                    {
+                      "id": "rel:meridian.bus->meridian.notifications",
+                      "from": "meridian.bus",
+                      "to": "meridian.notifications",
+                      "tags": [],
+                      "label": "sends notifications",
+                      "line": 56
+                    },
+                    {
+                      "id": "rel:meridian.bus->meridian.orders",
+                      "from": "meridian.bus",
+                      "to": "meridian.orders",
+                      "tags": [],
+                      "label": "fulfilment updates",
+                      "line": 57
+                    },
+                    {
+                      "id": "rel:meridian.notifications->email_ext",
+                      "from": "meridian.notifications",
+                      "to": "email_ext",
+                      "tags": [],
+                      "label": "sends messages",
+                      "line": 58
+                    },
+                    {
+                      "id": "rel:meridian.orders->delivery_ext",
+                      "from": "meridian.orders",
+                      "to": "delivery_ext",
+                      "tags": [],
+                      "label": "books delivery",
+                      "tech": "HTTPS / API",
+                      "line": 59
+                    },
+                    {
+                      "id": "rel:meridian.inventory->meridian.db",
+                      "from": "meridian.inventory",
+                      "to": "meridian.db",
+                      "tags": [],
+                      "label": "stock levels",
+                      "line": 60
+                    }
+                  ],
+                  "views": [
+                    {
+                      "id": "view:container:meridian",
+                      "kind": "container",
+                      "name": "Services: Meridian Commerce Platform",
+                      "rules": [],
+                      "of": "meridian",
+                      "line": 64
+                    },
+                    {
+                      "id": "view:context:meridian",
+                      "kind": "context",
+                      "name": "Overview: Meridian Commerce Platform",
+                      "rules": [],
+                      "of": "meridian",
+                      "line": 65
+                    }
+                  ],
+                  "flows": []
+                },
+                "view": "view:container:meridian"
+              },
+              "family": "architecture",
+              "version": 1,
+              "source": "%% ofk 1\narchitecture\ntitle: Meridian Commerce Platform\n\nmodel {\n  customer = person \"Customer\" [icon: tabler/user, desc: \"Shops, buys and tracks orders\"]\n  support = person \"Support agent\" [icon: tabler/headset, desc: \"Handles returns and order changes\"]\n  engineer = person \"Platform engineer\" [icon: tabler/terminal-2, desc: \"Operates and releases the platform\"]\n\n  meridian = system \"Meridian Commerce Platform\" {\n    storefront = container \"Storefront\" [icon: tech/react, tech: Next.js, desc: \"Product pages, cart and checkout UI\"]\n    gateway = container \"API gateway\" [tech: Envoy, desc: \"Routing, authentication and rate limits\"]\n    catalogue = container \"Catalogue service\" [tech: Node.js, desc: \"Products, prices and availability\"]\n    checkout = container \"Checkout service\" [tech: Go, desc: \"Cart validation, totals and order placement\"]\n    orders = container \"Order service\" [tech: Java, desc: \"Order lifecycle and fulfilment state\"]\n    payments = container \"Payment service\" [tech: Kotlin, desc: \"Payment intents, retries and refunds\"]\n    inventory = container \"Inventory service\" [tech: Go, desc: \"Stock reservations and replenishment\"]\n    search = container \"Search service\" [tech: OpenSearch, desc: \"Product search and recommendations\"]\n    notifications = container \"Notification service\" [tech: Node.js, desc: \"Email and push messages\"]\n    bus = queue \"Event bus\" [tech: Kafka, desc: \"Order, stock and payment events\"]\n    cache = store \"Session cache\" [tech: Redis, desc: \"Sessions, carts and hot product data\"]\n    db = store \"Commerce database\" [tech: PostgreSQL, desc: \"Orders, payments and customers\"]\n    index = store \"Product index\" [tech: OpenSearch, desc: \"Searchable product catalogue\"]\n    assets = store \"Media bucket\" [tech: S3, desc: \"Product images and downloadable assets\"]\n  }\n\n  payments_ext = external \"Payment provider\" [icon: tabler/credit-card, desc: \"Card authorisation, capture and refunds\"]\n  delivery_ext = external \"Carrier network\" [icon: tabler/truck-delivery, desc: \"Labels, tracking and delivery updates\"]\n  email_ext = external \"Email and push\" [icon: tabler/mail, desc: \"Transactional message delivery\"]\n  tax_ext = external \"Tax engine\" [icon: tabler/calculator, desc: \"VAT and sales tax by destination\"]\n\n  customer -> meridian.storefront : browses and buys\n  support -> meridian.orders : edits and refunds orders\n  engineer -> meridian.gateway : deploys and monitors\n\n  meridian.storefront -> meridian.gateway : API calls [tech: \"HTTPS / JSON\"]\n  meridian.gateway -> meridian.catalogue : products\n  meridian.gateway -> meridian.checkout : carts and checkout\n  meridian.gateway -> meridian.orders : order status\n  meridian.gateway -> meridian.search : search queries\n  meridian.gateway -> meridian.cache : sessions\n  meridian.checkout -> meridian.catalogue : price checks\n  meridian.checkout -> meridian.inventory : reserve stock\n  meridian.checkout -> meridian.payments : create payment\n  meridian.checkout -> meridian.orders : place order\n  meridian.checkout -> tax_ext : tax quote [tech: REST]\n  meridian.payments -> payments_ext : authorize and capture [tech: \"HTTPS / API\"]\n  meridian.catalogue -> meridian.db : reads products\n  meridian.catalogue -> meridian.assets : image URLs\n  meridian.catalogue -> meridian.index : updates index\n  meridian.search -> meridian.index : queries\n  meridian.orders -> meridian.db : order state\n  meridian.orders -> meridian.bus : order events\n  meridian.inventory -> meridian.bus : stock events\n  meridian.payments -> meridian.bus : payment events\n  meridian.bus -> meridian.notifications : sends notifications\n  meridian.bus -> meridian.orders : fulfilment updates\n  meridian.notifications -> email_ext : sends messages\n  meridian.orders -> delivery_ext : books delivery [tech: \"HTTPS / API\"]\n  meridian.inventory -> meridian.db : stock levels\n}\n\nviews {\n  view container of meridian\n  view context of meridian\n}\n",
+              "hash": "ykz90f",
+              "title": "Meridian Commerce Platform",
+              "autoIcons": true
+            }
+          },
+          "extensions": {}
+        },
+        {
+          "id": "meridian",
+          "kind": "frame",
+          "parentId": "dsl-1fgeaer-view-container-meridian",
+          "layerId": "default",
+          "zIndex": 4,
+          "transform": {
+            "translation": {
+              "x": 554,
+              "y": 72
+            },
+            "rotationRadians": 0,
+            "scale": {
+              "x": 1,
+              "y": 1
+            }
+          },
+          "size": {
+            "width": 2756,
+            "height": 1163
+          },
+          "content": {
+            "label": "Meridian Commerce Platform",
+            "subLabel": "[Software system]",
+            "color": "blue"
+          },
+          "appearance": {},
+          "ports": [],
+          "metadata": {
+            "model": {
+              "elementId": "meridian"
+            }
+          },
+          "extensions": {}
+        },
+        {
+          "id": "customer",
+          "kind": "architecture",
+          "parentId": "dsl-1fgeaer-view-container-meridian",
+          "layerId": "default",
+          "zIndex": 1,
+          "transform": {
+            "translation": {
+              "x": 28,
+              "y": 645
+            },
+            "rotationRadians": 0,
+            "scale": {
+              "x": 1,
+              "y": 1
+            }
+          },
+          "size": {
+            "width": 240,
+            "height": 152
+          },
+          "content": {
+            "label": "Customer",
+            "subLabel": "[Person]\nShops, buys and tracks orders",
+            "color": "violet",
+            "archKindColor": "violet",
+            "icon": "tabler/user",
+            "archProvider": "tabler",
+            "archProviderLabel": "Person",
+            "archResourceType": "",
+            "archEnvironment": "Shops, buys and tracks orders",
+            "archIconPackId": "tabler-outline-v3",
+            "archIconShapeId": "user",
+            "assetPresentation": "card"
+          },
+          "appearance": {},
+          "ports": [],
+          "metadata": {
+            "model": {
+              "elementId": "customer",
+              "desc": "Shops, buys and tracks orders"
+            }
+          },
+          "extensions": {}
+        },
+        {
+          "id": "support",
+          "kind": "architecture",
+          "parentId": "dsl-1fgeaer-view-container-meridian",
+          "layerId": "default",
+          "zIndex": 2,
+          "transform": {
+            "translation": {
+              "x": 28,
+              "y": 1120
+            },
+            "rotationRadians": 0,
+            "scale": {
+              "x": 1,
+              "y": 1
+            }
+          },
+          "size": {
+            "width": 240,
+            "height": 152
+          },
+          "content": {
+            "label": "Support agent",
+            "subLabel": "[Person]\nHandles returns and order changes",
+            "color": "violet",
+            "archKindColor": "violet",
+            "icon": "tabler/headset",
+            "archProvider": "tabler",
+            "archProviderLabel": "Person",
+            "archResourceType": "",
+            "archEnvironment": "Handles returns and order changes",
+            "archIconPackId": "tabler-outline-v3",
+            "archIconShapeId": "headset",
+            "assetPresentation": "card"
+          },
+          "appearance": {},
+          "ports": [],
+          "metadata": {
+            "model": {
+              "elementId": "support",
+              "desc": "Handles returns and order changes"
+            }
+          },
+          "extensions": {}
+        },
+        {
+          "id": "engineer",
+          "kind": "architecture",
+          "parentId": "dsl-1fgeaer-view-container-meridian",
+          "layerId": "default",
+          "zIndex": 3,
+          "transform": {
+            "translation": {
+              "x": 28,
+              "y": 845
+            },
+            "rotationRadians": 0,
+            "scale": {
+              "x": 1,
+              "y": 1
+            }
+          },
+          "size": {
+            "width": 240,
+            "height": 152
+          },
+          "content": {
+            "label": "Platform engineer",
+            "subLabel": "[Person]\nOperates and releases the platform",
+            "color": "violet",
+            "archKindColor": "violet",
+            "icon": "tabler/terminal-2",
+            "archProvider": "tabler",
+            "archProviderLabel": "Person",
+            "archResourceType": "",
+            "archEnvironment": "Operates and releases the platform",
+            "archIconPackId": "tabler-outline-v3",
+            "archIconShapeId": "terminal-2",
+            "assetPresentation": "card"
+          },
+          "appearance": {},
+          "ports": [],
+          "metadata": {
+            "model": {
+              "elementId": "engineer",
+              "desc": "Operates and releases the platform"
+            }
+          },
+          "extensions": {}
+        },
+        {
+          "id": "meridian.storefront",
+          "kind": "architecture",
+          "parentId": "meridian",
+          "layerId": "default",
+          "zIndex": 5,
+          "transform": {
+            "translation": {
+              "x": 22,
+              "y": 687
+            },
+            "rotationRadians": 0,
+            "scale": {
+              "x": 1,
+              "y": 1
+            }
+          },
+          "size": {
+            "width": 240,
+            "height": 152
+          },
+          "content": {
+            "label": "Storefront",
+            "subLabel": "[Service · Next.js]\nProduct pages, cart and checkout UI",
+            "icon": "tech/react",
+            "archProvider": "tech",
+            "archProviderLabel": "Service",
+            "archResourceType": "Next.js",
+            "archEnvironment": "Product pages, cart and checkout UI",
+            "archIconPackId": "developer-icons-v1",
+            "archIconShapeId": "frontend-reactjs",
+            "assetPresentation": "card"
+          },
+          "appearance": {},
+          "ports": [],
+          "metadata": {
+            "model": {
+              "elementId": "meridian.storefront",
+              "desc": "Product pages, cart and checkout UI"
+            }
+          },
+          "extensions": {}
+        },
+        {
+          "id": "meridian.gateway",
+          "kind": "architecture",
+          "parentId": "meridian",
+          "layerId": "default",
+          "zIndex": 6,
+          "transform": {
+            "translation": {
+              "x": 420,
+              "y": 748
+            },
+            "rotationRadians": 0,
+            "scale": {
+              "x": 1,
+              "y": 1
+            }
+          },
+          "size": {
+            "width": 240,
+            "height": 152
+          },
+          "content": {
+            "label": "API gateway",
+            "subLabel": "[Service · Envoy]\nRouting, authentication and rate limits",
+            "icon": "developer/infra-envoy",
+            "archProvider": "developer",
+            "archProviderLabel": "Service",
+            "archResourceType": "Envoy",
+            "archEnvironment": "Routing, authentication and rate limits",
+            "archIconPackId": "developer-icons-v1",
+            "archIconShapeId": "infra-envoy",
+            "assetPresentation": "card"
+          },
+          "appearance": {},
+          "ports": [],
+          "metadata": {
+            "model": {
+              "elementId": "meridian.gateway",
+              "desc": "Routing, authentication and rate limits"
+            },
+            "dsl": {
+              "autoIcon": "developer/infra-envoy"
+            }
+          },
+          "extensions": {}
+        },
+        {
+          "id": "meridian.catalogue",
+          "kind": "architecture",
+          "parentId": "meridian",
+          "layerId": "default",
+          "zIndex": 7,
+          "transform": {
+            "translation": {
+              "x": 1267,
+              "y": 193
+            },
+            "rotationRadians": 0,
+            "scale": {
+              "x": 1,
+              "y": 1
+            }
+          },
+          "size": {
+            "width": 240,
+            "height": 152
+          },
+          "content": {
+            "label": "Catalogue service",
+            "subLabel": "[Service · Node.js]\nProducts, prices and availability",
+            "icon": "developer/backend-nodejs",
+            "archProvider": "developer",
+            "archProviderLabel": "Service",
+            "archResourceType": "Node.js",
+            "archEnvironment": "Products, prices and availability",
+            "archIconPackId": "developer-icons-v1",
+            "archIconShapeId": "backend-nodejs",
+            "assetPresentation": "card"
+          },
+          "appearance": {},
+          "ports": [],
+          "metadata": {
+            "model": {
+              "elementId": "meridian.catalogue",
+              "desc": "Products, prices and availability"
+            },
+            "dsl": {
+              "autoIcon": "developer/backend-nodejs"
+            }
+          },
+          "extensions": {}
+        },
+        {
+          "id": "meridian.checkout",
+          "kind": "architecture",
+          "parentId": "meridian",
+          "layerId": "default",
+          "zIndex": 8,
+          "transform": {
+            "translation": {
+              "x": 856,
+              "y": 402
+            },
+            "rotationRadians": 0,
+            "scale": {
+              "x": 1,
+              "y": 1
+            }
+          },
+          "size": {
+            "width": 240,
+            "height": 152
+          },
+          "content": {
+            "label": "Checkout service",
+            "subLabel": "[Service · Go]\nCart validation, totals and order placement",
+            "icon": "developer/others-go",
+            "archProvider": "developer",
+            "archProviderLabel": "Service",
+            "archResourceType": "Go",
+            "archEnvironment": "Cart validation, totals and order placement",
+            "archIconPackId": "developer-icons-v1",
+            "archIconShapeId": "others-go",
+            "assetPresentation": "card"
+          },
+          "appearance": {},
+          "ports": [],
+          "metadata": {
+            "model": {
+              "elementId": "meridian.checkout",
+              "desc": "Cart validation, totals and order placement"
+            },
+            "dsl": {
+              "autoIcon": "developer/others-go"
+            }
+          },
+          "extensions": {}
+        },
+        {
+          "id": "meridian.orders",
+          "kind": "architecture",
+          "parentId": "meridian",
+          "layerId": "default",
+          "zIndex": 9,
+          "transform": {
+            "translation": {
+              "x": 2114,
+              "y": 591
+            },
+            "rotationRadians": 0,
+            "scale": {
+              "x": 1,
+              "y": 1
+            }
+          },
+          "size": {
+            "width": 240,
+            "height": 152
+          },
+          "content": {
+            "label": "Order service",
+            "subLabel": "[Service · Java]\nOrder lifecycle and fulfilment state",
+            "icon": "developer/languages-java",
+            "archProvider": "developer",
+            "archProviderLabel": "Service",
+            "archResourceType": "Java",
+            "archEnvironment": "Order lifecycle and fulfilment state",
+            "archIconPackId": "developer-icons-v1",
+            "archIconShapeId": "languages-java",
+            "assetPresentation": "card"
+          },
+          "appearance": {},
+          "ports": [],
+          "metadata": {
+            "model": {
+              "elementId": "meridian.orders",
+              "desc": "Order lifecycle and fulfilment state"
+            },
+            "dsl": {
+              "autoIcon": "developer/languages-java"
+            }
+          },
+          "extensions": {}
+        },
+        {
+          "id": "meridian.payments",
+          "kind": "architecture",
+          "parentId": "meridian",
+          "layerId": "default",
+          "zIndex": 10,
+          "transform": {
+            "translation": {
+              "x": 1267,
+              "y": 652
+            },
+            "rotationRadians": 0,
+            "scale": {
+              "x": 1,
+              "y": 1
+            }
+          },
+          "size": {
+            "width": 240,
+            "height": 152
+          },
+          "content": {
+            "label": "Payment service",
+            "subLabel": "[Service · Kotlin]\nPayment intents, retries and refunds",
+            "icon": "developer/languages-kotlin",
+            "archProvider": "developer",
+            "archProviderLabel": "Service",
+            "archResourceType": "Kotlin",
+            "archEnvironment": "Payment intents, retries and refunds",
+            "archIconPackId": "developer-icons-v1",
+            "archIconShapeId": "languages-kotlin",
+            "assetPresentation": "card"
+          },
+          "appearance": {},
+          "ports": [],
+          "metadata": {
+            "model": {
+              "elementId": "meridian.payments",
+              "desc": "Payment intents, retries and refunds"
+            },
+            "dsl": {
+              "autoIcon": "developer/languages-kotlin"
+            }
+          },
+          "extensions": {}
+        },
+        {
+          "id": "meridian.inventory",
+          "kind": "architecture",
+          "parentId": "meridian",
+          "layerId": "default",
+          "zIndex": 11,
+          "transform": {
+            "translation": {
+              "x": 1267,
+              "y": 402
+            },
+            "rotationRadians": 0,
+            "scale": {
+              "x": 1,
+              "y": 1
+            }
+          },
+          "size": {
+            "width": 240,
+            "height": 152
+          },
+          "content": {
+            "label": "Inventory service",
+            "subLabel": "[Service · Go]\nStock reservations and replenishment",
+            "icon": "developer/others-go",
+            "archProvider": "developer",
+            "archProviderLabel": "Service",
+            "archResourceType": "Go",
+            "archEnvironment": "Stock reservations and replenishment",
+            "archIconPackId": "developer-icons-v1",
+            "archIconShapeId": "others-go",
+            "assetPresentation": "card"
+          },
+          "appearance": {},
+          "ports": [],
+          "metadata": {
+            "model": {
+              "elementId": "meridian.inventory",
+              "desc": "Stock reservations and replenishment"
+            },
+            "dsl": {
+              "autoIcon": "developer/others-go"
+            }
+          },
+          "extensions": {}
+        },
+        {
+          "id": "meridian.search",
+          "kind": "architecture",
+          "parentId": "meridian",
+          "layerId": "default",
+          "zIndex": 12,
+          "transform": {
+            "translation": {
+              "x": 856,
+              "y": 748
+            },
+            "rotationRadians": 0,
+            "scale": {
+              "x": 1,
+              "y": 1
+            }
+          },
+          "size": {
+            "width": 240,
+            "height": 152
+          },
+          "content": {
+            "label": "Search service",
+            "subLabel": "[Service · OpenSearch]\nProduct search and recommendations",
+            "icon": "aws/analytics-opensearch-service",
+            "archProvider": "aws",
+            "archProviderLabel": "Service",
+            "archResourceType": "OpenSearch",
+            "archEnvironment": "Product search and recommendations",
+            "archIconPackId": "aws-official-starter-v1",
+            "archIconShapeId": "analytics-opensearch-service",
+            "assetPresentation": "card"
+          },
+          "appearance": {},
+          "ports": [],
+          "metadata": {
+            "model": {
+              "elementId": "meridian.search",
+              "desc": "Product search and recommendations"
+            },
+            "dsl": {
+              "autoIcon": "aws/analytics-opensearch-service"
+            }
+          },
+          "extensions": {}
+        },
+        {
+          "id": "meridian.notifications",
+          "kind": "architecture",
+          "parentId": "meridian",
+          "layerId": "default",
+          "zIndex": 13,
+          "transform": {
+            "translation": {
+              "x": 2114,
+              "y": 419
+            },
+            "rotationRadians": 0,
+            "scale": {
+              "x": 1,
+              "y": 1
+            }
+          },
+          "size": {
+            "width": 240,
+            "height": 152
+          },
+          "content": {
+            "label": "Notification service",
+            "subLabel": "[Service · Node.js]\nEmail and push messages",
+            "icon": "developer/backend-nodejs",
+            "archProvider": "developer",
+            "archProviderLabel": "Service",
+            "archResourceType": "Node.js",
+            "archEnvironment": "Email and push messages",
+            "archIconPackId": "developer-icons-v1",
+            "archIconShapeId": "backend-nodejs",
+            "assetPresentation": "card"
+          },
+          "appearance": {},
+          "ports": [],
+          "metadata": {
+            "model": {
+              "elementId": "meridian.notifications",
+              "desc": "Email and push messages"
+            },
+            "dsl": {
+              "autoIcon": "developer/backend-nodejs"
+            }
+          },
+          "extensions": {}
+        },
+        {
+          "id": "meridian.bus",
+          "kind": "architecture",
+          "parentId": "meridian",
+          "layerId": "default",
+          "zIndex": 14,
+          "transform": {
+            "translation": {
+              "x": 1678,
+              "y": 505
+            },
+            "rotationRadians": 0,
+            "scale": {
+              "x": 1,
+              "y": 1
+            }
+          },
+          "size": {
+            "width": 240,
+            "height": 152
+          },
+          "content": {
+            "label": "Event bus",
+            "subLabel": "[Queue · Kafka]\nOrder, stock and payment events",
+            "icon": "developer/others-kafka",
+            "archProvider": "developer",
+            "archProviderLabel": "Queue",
+            "archResourceType": "Kafka",
+            "archEnvironment": "Order, stock and payment events",
+            "archIconPackId": "developer-icons-v1",
+            "archIconShapeId": "others-kafka",
+            "assetPresentation": "card"
+          },
+          "appearance": {},
+          "ports": [],
+          "metadata": {
+            "model": {
+              "elementId": "meridian.bus",
+              "desc": "Order, stock and payment events"
+            },
+            "dsl": {
+              "autoIcon": "developer/others-kafka"
+            }
+          },
+          "extensions": {}
+        },
+        {
+          "id": "meridian.cache",
+          "kind": "architecture",
+          "parentId": "meridian",
+          "layerId": "default",
+          "zIndex": 15,
+          "transform": {
+            "translation": {
+              "x": 856,
+              "y": 920
+            },
+            "rotationRadians": 0,
+            "scale": {
+              "x": 1,
+              "y": 1
+            }
+          },
+          "size": {
+            "width": 240,
+            "height": 152
+          },
+          "content": {
+            "label": "Session cache",
+            "subLabel": "[Data store · Redis]\nSessions, carts and hot product data",
+            "icon": "developer/database-redis",
+            "archProvider": "developer",
+            "archProviderLabel": "Data store",
+            "archResourceType": "Redis",
+            "archEnvironment": "Sessions, carts and hot product data",
+            "archIconPackId": "developer-icons-v1",
+            "archIconShapeId": "database-redis",
+            "assetPresentation": "card"
+          },
+          "appearance": {},
+          "ports": [],
+          "metadata": {
+            "model": {
+              "elementId": "meridian.cache",
+              "desc": "Sessions, carts and hot product data"
+            },
+            "dsl": {
+              "attrs": [
+                {
+                  "value": "cylinder"
+                }
+              ],
+              "autoIcon": "developer/database-redis"
+            }
+          },
+          "extensions": {}
+        },
+        {
+          "id": "meridian.db",
+          "kind": "architecture",
+          "parentId": "meridian",
+          "layerId": "default",
+          "zIndex": 16,
+          "transform": {
+            "translation": {
+              "x": 2494,
+              "y": 246
+            },
+            "rotationRadians": 0,
+            "scale": {
+              "x": 1,
+              "y": 1
+            }
+          },
+          "size": {
+            "width": 240,
+            "height": 152
+          },
+          "content": {
+            "label": "Commerce database",
+            "subLabel": "[Data store · PostgreSQL]\nOrders, payments and customers",
+            "icon": "developer/database-postgresql",
+            "archProvider": "developer",
+            "archProviderLabel": "Data store",
+            "archResourceType": "PostgreSQL",
+            "archEnvironment": "Orders, payments and customers",
+            "archIconPackId": "developer-icons-v1",
+            "archIconShapeId": "database-postgresql",
+            "assetPresentation": "card"
+          },
+          "appearance": {},
+          "ports": [],
+          "metadata": {
+            "model": {
+              "elementId": "meridian.db",
+              "desc": "Orders, payments and customers"
+            },
+            "dsl": {
+              "attrs": [
+                {
+                  "value": "cylinder"
+                }
+              ],
+              "autoIcon": "developer/database-postgresql"
+            }
+          },
+          "extensions": {}
+        },
+        {
+          "id": "meridian.index",
+          "kind": "architecture",
+          "parentId": "meridian",
+          "layerId": "default",
+          "zIndex": 17,
+          "transform": {
+            "translation": {
+              "x": 1678,
+              "y": 333
+            },
+            "rotationRadians": 0,
+            "scale": {
+              "x": 1,
+              "y": 1
+            }
+          },
+          "size": {
+            "width": 240,
+            "height": 152
+          },
+          "content": {
+            "label": "Product index",
+            "subLabel": "[Data store · OpenSearch]\nSearchable product catalogue",
+            "icon": "aws/analytics-opensearch-service",
+            "archProvider": "aws",
+            "archProviderLabel": "Data store",
+            "archResourceType": "OpenSearch",
+            "archEnvironment": "Searchable product catalogue",
+            "archIconPackId": "aws-official-starter-v1",
+            "archIconShapeId": "analytics-opensearch-service",
+            "assetPresentation": "card"
+          },
+          "appearance": {},
+          "ports": [],
+          "metadata": {
+            "model": {
+              "elementId": "meridian.index",
+              "desc": "Searchable product catalogue"
+            },
+            "dsl": {
+              "attrs": [
+                {
+                  "value": "cylinder"
+                }
+              ],
+              "autoIcon": "aws/analytics-opensearch-service"
+            }
+          },
+          "extensions": {}
+        },
+        {
+          "id": "meridian.assets",
+          "kind": "architecture",
+          "parentId": "meridian",
+          "layerId": "default",
+          "zIndex": 18,
+          "transform": {
+            "translation": {
+              "x": 1678,
+              "y": 107
+            },
+            "rotationRadians": 0,
+            "scale": {
+              "x": 1,
+              "y": 1
+            }
+          },
+          "size": {
+            "width": 240,
+            "height": 152
+          },
+          "content": {
+            "label": "Media bucket",
+            "subLabel": "[Data store · S3]\nProduct images and downloadable assets",
+            "icon": "aws/storage-simple-storage-service",
+            "archProvider": "aws",
+            "archProviderLabel": "Data store",
+            "archResourceType": "S3",
+            "archEnvironment": "Product images and downloadable assets",
+            "archIconPackId": "aws-official-starter-v1",
+            "archIconShapeId": "storage-simple-storage-service",
+            "assetPresentation": "card"
+          },
+          "appearance": {},
+          "ports": [],
+          "metadata": {
+            "model": {
+              "elementId": "meridian.assets",
+              "desc": "Product images and downloadable assets"
+            },
+            "dsl": {
+              "attrs": [
+                {
+                  "value": "cylinder"
+                }
+              ],
+              "autoIcon": "aws/storage-simple-storage-service"
+            }
+          },
+          "extensions": {}
+        },
+        {
+          "id": "payments_ext",
+          "kind": "architecture",
+          "parentId": "dsl-1fgeaer-view-container-meridian",
+          "layerId": "default",
+          "zIndex": 19,
+          "transform": {
+            "translation": {
+              "x": 3606,
+              "y": 891
+            },
+            "rotationRadians": 0,
+            "scale": {
+              "x": 1,
+              "y": 1
+            }
+          },
+          "size": {
+            "width": 240,
+            "height": 152
+          },
+          "content": {
+            "label": "Payment provider",
+            "subLabel": "[External system]\nCard authorisation, capture and refunds",
+            "color": "slate",
+            "archKindColor": "slate",
+            "icon": "tabler/credit-card",
+            "archProvider": "tabler",
+            "archProviderLabel": "External system",
+            "archResourceType": "",
+            "archEnvironment": "Card authorisation, capture and refunds",
+            "archIconPackId": "tabler-outline-v3",
+            "archIconShapeId": "credit-card",
+            "assetPresentation": "card"
+          },
+          "appearance": {},
+          "ports": [],
+          "metadata": {
+            "model": {
+              "elementId": "payments_ext",
+              "desc": "Card authorisation, capture and refunds"
+            }
+          },
+          "extensions": {}
+        },
+        {
+          "id": "delivery_ext",
+          "kind": "architecture",
+          "parentId": "dsl-1fgeaer-view-container-meridian",
+          "layerId": "default",
+          "zIndex": 20,
+          "transform": {
+            "translation": {
+              "x": 3606,
+              "y": 691
+            },
+            "rotationRadians": 0,
+            "scale": {
+              "x": 1,
+              "y": 1
+            }
+          },
+          "size": {
+            "width": 240,
+            "height": 152
+          },
+          "content": {
+            "label": "Carrier network",
+            "subLabel": "[External system]\nLabels, tracking and delivery updates",
+            "color": "slate",
+            "archKindColor": "slate",
+            "icon": "tabler/truck-delivery",
+            "archProvider": "tabler",
+            "archProviderLabel": "External system",
+            "archResourceType": "",
+            "archEnvironment": "Labels, tracking and delivery updates",
+            "archIconPackId": "tabler-outline-v3",
+            "archIconShapeId": "truck-delivery",
+            "assetPresentation": "card"
+          },
+          "appearance": {},
+          "ports": [],
+          "metadata": {
+            "model": {
+              "elementId": "delivery_ext",
+              "desc": "Labels, tracking and delivery updates"
+            }
+          },
+          "extensions": {}
+        },
+        {
+          "id": "email_ext",
+          "kind": "architecture",
+          "parentId": "dsl-1fgeaer-view-container-meridian",
+          "layerId": "default",
+          "zIndex": 21,
+          "transform": {
+            "translation": {
+              "x": 3606,
+              "y": 491
+            },
+            "rotationRadians": 0,
+            "scale": {
+              "x": 1,
+              "y": 1
+            }
+          },
+          "size": {
+            "width": 240,
+            "height": 152
+          },
+          "content": {
+            "label": "Email and push",
+            "subLabel": "[External system]\nTransactional message delivery",
+            "color": "slate",
+            "archKindColor": "slate",
+            "icon": "tabler/mail",
+            "archProvider": "tabler",
+            "archProviderLabel": "External system",
+            "archResourceType": "",
+            "archEnvironment": "Transactional message delivery",
+            "archIconPackId": "tabler-outline-v3",
+            "archIconShapeId": "mail",
+            "assetPresentation": "card"
+          },
+          "appearance": {},
+          "ports": [],
+          "metadata": {
+            "model": {
+              "elementId": "email_ext",
+              "desc": "Transactional message delivery"
+            }
+          },
+          "extensions": {}
+        },
+        {
+          "id": "tax_ext",
+          "kind": "architecture",
+          "parentId": "dsl-1fgeaer-view-container-meridian",
+          "layerId": "default",
+          "zIndex": 22,
+          "transform": {
+            "translation": {
+              "x": 3606,
+              "y": 92
+            },
+            "rotationRadians": 0,
+            "scale": {
+              "x": 1,
+              "y": 1
+            }
+          },
+          "size": {
+            "width": 240,
+            "height": 152
+          },
+          "content": {
+            "label": "Tax engine",
+            "subLabel": "[External system]\nVAT and sales tax by destination",
+            "color": "slate",
+            "archKindColor": "slate",
+            "icon": "tabler/calculator",
+            "archProvider": "tabler",
+            "archProviderLabel": "External system",
+            "archResourceType": "",
+            "archEnvironment": "VAT and sales tax by destination",
+            "archIconPackId": "tabler-outline-v3",
+            "archIconShapeId": "calculator",
+            "assetPresentation": "card"
+          },
+          "appearance": {},
+          "ports": [],
+          "metadata": {
+            "model": {
+              "elementId": "tax_ext",
+              "desc": "VAT and sales tax by destination"
+            }
+          },
+          "extensions": {}
+        }
+      ],
+      "connectors": [
+        {
+          "id": "rel:customer->meridian.storefront",
+          "source": {
+            "nodeId": "customer",
+            "portId": null,
+            "anchor": null,
+            "point": null
+          },
+          "target": {
+            "nodeId": "meridian.storefront",
+            "portId": null,
+            "anchor": null,
+            "point": null
+          },
+          "route": {
+            "kind": "orthogonal",
+            "ownership": "automatic"
+          },
+          "waypoints": [],
+          "labels": [
+            {
+              "id": "rel:customer->meridian.storefront:label",
+              "text": "browses and buys",
+              "pathRatio": 0.5,
+              "offset": {
+                "x": 0,
+                "y": 0
+              },
+              "metadata": {}
+            }
+          ],
+          "appearance": {
+            "markerEnd": "arrow"
+          },
+          "semantics": {},
+          "metadata": {
+            "model": {
+              "relationId": "rel:customer->meridian.storefront"
+            },
+            "dsl": {
+              "line": 32
+            }
+          },
+          "extensions": {}
+        },
+        {
+          "id": "rel:support->meridian.orders",
+          "source": {
+            "nodeId": "support",
+            "portId": null,
+            "anchor": null,
+            "point": null
+          },
+          "target": {
+            "nodeId": "meridian.orders",
+            "portId": null,
+            "anchor": null,
+            "point": null
+          },
+          "route": {
+            "kind": "orthogonal",
+            "ownership": "automatic"
+          },
+          "waypoints": [],
+          "labels": [
+            {
+              "id": "rel:support->meridian.orders:label",
+              "text": "edits and refunds orders",
+              "pathRatio": 0.5,
+              "offset": {
+                "x": 0,
+                "y": 0
+              },
+              "metadata": {}
+            }
+          ],
+          "appearance": {
+            "markerEnd": "arrow"
+          },
+          "semantics": {},
+          "metadata": {
+            "model": {
+              "relationId": "rel:support->meridian.orders"
+            },
+            "dsl": {
+              "line": 33
+            }
+          },
+          "extensions": {}
+        },
+        {
+          "id": "rel:engineer->meridian.gateway",
+          "source": {
+            "nodeId": "engineer",
+            "portId": null,
+            "anchor": null,
+            "point": null
+          },
+          "target": {
+            "nodeId": "meridian.gateway",
+            "portId": null,
+            "anchor": null,
+            "point": null
+          },
+          "route": {
+            "kind": "orthogonal",
+            "ownership": "automatic"
+          },
+          "waypoints": [],
+          "labels": [
+            {
+              "id": "rel:engineer->meridian.gateway:label",
+              "text": "deploys and monitors",
+              "pathRatio": 0.5,
+              "offset": {
+                "x": 0,
+                "y": 0
+              },
+              "metadata": {}
+            }
+          ],
+          "appearance": {
+            "markerEnd": "arrow"
+          },
+          "semantics": {},
+          "metadata": {
+            "model": {
+              "relationId": "rel:engineer->meridian.gateway"
+            },
+            "dsl": {
+              "line": 34
+            }
+          },
+          "extensions": {}
+        },
+        {
+          "id": "rel:meridian.storefront->meridian.gateway",
+          "source": {
+            "nodeId": "meridian.storefront",
+            "portId": null,
+            "anchor": null,
+            "point": null
+          },
+          "target": {
+            "nodeId": "meridian.gateway",
+            "portId": null,
+            "anchor": null,
+            "point": null
+          },
+          "route": {
+            "kind": "orthogonal",
+            "ownership": "automatic"
+          },
+          "waypoints": [],
+          "labels": [
+            {
+              "id": "rel:meridian.storefront->meridian.gateway:label",
+              "text": "API calls\n[HTTPS / JSON]",
+              "pathRatio": 0.5,
+              "offset": {
+                "x": 0,
+                "y": 0
+              },
+              "metadata": {}
+            }
+          ],
+          "appearance": {
+            "markerEnd": "arrow"
+          },
+          "semantics": {},
+          "metadata": {
+            "model": {
+              "relationId": "rel:meridian.storefront->meridian.gateway"
+            },
+            "dsl": {
+              "line": 36
+            }
+          },
+          "extensions": {}
+        },
+        {
+          "id": "rel:meridian.gateway->meridian.catalogue",
+          "source": {
+            "nodeId": "meridian.gateway",
+            "portId": null,
+            "anchor": null,
+            "point": null
+          },
+          "target": {
+            "nodeId": "meridian.catalogue",
+            "portId": null,
+            "anchor": null,
+            "point": null
+          },
+          "route": {
+            "kind": "orthogonal",
+            "ownership": "automatic"
+          },
+          "waypoints": [],
+          "labels": [
+            {
+              "id": "rel:meridian.gateway->meridian.catalogue:label",
+              "text": "products",
+              "pathRatio": 0.5,
+              "offset": {
+                "x": 0,
+                "y": 0
+              },
+              "metadata": {}
+            }
+          ],
+          "appearance": {
+            "markerEnd": "arrow"
+          },
+          "semantics": {},
+          "metadata": {
+            "model": {
+              "relationId": "rel:meridian.gateway->meridian.catalogue"
+            },
+            "dsl": {
+              "line": 37
+            }
+          },
+          "extensions": {}
+        },
+        {
+          "id": "rel:meridian.gateway->meridian.checkout",
+          "source": {
+            "nodeId": "meridian.gateway",
+            "portId": null,
+            "anchor": null,
+            "point": null
+          },
+          "target": {
+            "nodeId": "meridian.checkout",
+            "portId": null,
+            "anchor": null,
+            "point": null
+          },
+          "route": {
+            "kind": "orthogonal",
+            "ownership": "automatic"
+          },
+          "waypoints": [],
+          "labels": [
+            {
+              "id": "rel:meridian.gateway->meridian.checkout:label",
+              "text": "carts and checkout",
+              "pathRatio": 0.5,
+              "offset": {
+                "x": 0,
+                "y": 0
+              },
+              "metadata": {}
+            }
+          ],
+          "appearance": {
+            "markerEnd": "arrow"
+          },
+          "semantics": {},
+          "metadata": {
+            "model": {
+              "relationId": "rel:meridian.gateway->meridian.checkout"
+            },
+            "dsl": {
+              "line": 38
+            }
+          },
+          "extensions": {}
+        },
+        {
+          "id": "rel:meridian.gateway->meridian.orders",
+          "source": {
+            "nodeId": "meridian.gateway",
+            "portId": null,
+            "anchor": null,
+            "point": null
+          },
+          "target": {
+            "nodeId": "meridian.orders",
+            "portId": null,
+            "anchor": null,
+            "point": null
+          },
+          "route": {
+            "kind": "orthogonal",
+            "ownership": "automatic"
+          },
+          "waypoints": [],
+          "labels": [
+            {
+              "id": "rel:meridian.gateway->meridian.orders:label",
+              "text": "order status",
+              "pathRatio": 0.5,
+              "offset": {
+                "x": 0,
+                "y": 0
+              },
+              "metadata": {}
+            }
+          ],
+          "appearance": {
+            "markerEnd": "arrow"
+          },
+          "semantics": {},
+          "metadata": {
+            "model": {
+              "relationId": "rel:meridian.gateway->meridian.orders"
+            },
+            "dsl": {
+              "line": 39
+            }
+          },
+          "extensions": {}
+        },
+        {
+          "id": "rel:meridian.gateway->meridian.search",
+          "source": {
+            "nodeId": "meridian.gateway",
+            "portId": null,
+            "anchor": null,
+            "point": null
+          },
+          "target": {
+            "nodeId": "meridian.search",
+            "portId": null,
+            "anchor": null,
+            "point": null
+          },
+          "route": {
+            "kind": "orthogonal",
+            "ownership": "automatic"
+          },
+          "waypoints": [],
+          "labels": [
+            {
+              "id": "rel:meridian.gateway->meridian.search:label",
+              "text": "search queries",
+              "pathRatio": 0.5,
+              "offset": {
+                "x": 0,
+                "y": 0
+              },
+              "metadata": {}
+            }
+          ],
+          "appearance": {
+            "markerEnd": "arrow"
+          },
+          "semantics": {},
+          "metadata": {
+            "model": {
+              "relationId": "rel:meridian.gateway->meridian.search"
+            },
+            "dsl": {
+              "line": 40
+            }
+          },
+          "extensions": {}
+        },
+        {
+          "id": "rel:meridian.gateway->meridian.cache",
+          "source": {
+            "nodeId": "meridian.gateway",
+            "portId": null,
+            "anchor": null,
+            "point": null
+          },
+          "target": {
+            "nodeId": "meridian.cache",
+            "portId": null,
+            "anchor": null,
+            "point": null
+          },
+          "route": {
+            "kind": "orthogonal",
+            "ownership": "automatic"
+          },
+          "waypoints": [],
+          "labels": [
+            {
+              "id": "rel:meridian.gateway->meridian.cache:label",
+              "text": "sessions",
+              "pathRatio": 0.5,
+              "offset": {
+                "x": 0,
+                "y": 0
+              },
+              "metadata": {}
+            }
+          ],
+          "appearance": {
+            "markerEnd": "arrow"
+          },
+          "semantics": {},
+          "metadata": {
+            "model": {
+              "relationId": "rel:meridian.gateway->meridian.cache"
+            },
+            "dsl": {
+              "line": 41
+            }
+          },
+          "extensions": {}
+        },
+        {
+          "id": "rel:meridian.checkout->meridian.catalogue",
+          "source": {
+            "nodeId": "meridian.checkout",
+            "portId": null,
+            "anchor": null,
+            "point": null
+          },
+          "target": {
+            "nodeId": "meridian.catalogue",
+            "portId": null,
+            "anchor": null,
+            "point": null
+          },
+          "route": {
+            "kind": "orthogonal",
+            "ownership": "automatic"
+          },
+          "waypoints": [],
+          "labels": [
+            {
+              "id": "rel:meridian.checkout->meridian.catalogue:label",
+              "text": "price checks",
+              "pathRatio": 0.5,
+              "offset": {
+                "x": 0,
+                "y": 0
+              },
+              "metadata": {}
+            }
+          ],
+          "appearance": {
+            "markerEnd": "arrow"
+          },
+          "semantics": {},
+          "metadata": {
+            "model": {
+              "relationId": "rel:meridian.checkout->meridian.catalogue"
+            },
+            "dsl": {
+              "line": 42
+            }
+          },
+          "extensions": {}
+        },
+        {
+          "id": "rel:meridian.checkout->meridian.inventory",
+          "source": {
+            "nodeId": "meridian.checkout",
+            "portId": null,
+            "anchor": null,
+            "point": null
+          },
+          "target": {
+            "nodeId": "meridian.inventory",
+            "portId": null,
+            "anchor": null,
+            "point": null
+          },
+          "route": {
+            "kind": "orthogonal",
+            "ownership": "automatic"
+          },
+          "waypoints": [],
+          "labels": [
+            {
+              "id": "rel:meridian.checkout->meridian.inventory:label",
+              "text": "reserve stock",
+              "pathRatio": 0.5,
+              "offset": {
+                "x": 0,
+                "y": 0
+              },
+              "metadata": {}
+            }
+          ],
+          "appearance": {
+            "markerEnd": "arrow"
+          },
+          "semantics": {},
+          "metadata": {
+            "model": {
+              "relationId": "rel:meridian.checkout->meridian.inventory"
+            },
+            "dsl": {
+              "line": 43
+            }
+          },
+          "extensions": {}
+        },
+        {
+          "id": "rel:meridian.checkout->meridian.payments",
+          "source": {
+            "nodeId": "meridian.checkout",
+            "portId": null,
+            "anchor": null,
+            "point": null
+          },
+          "target": {
+            "nodeId": "meridian.payments",
+            "portId": null,
+            "anchor": null,
+            "point": null
+          },
+          "route": {
+            "kind": "orthogonal",
+            "ownership": "automatic"
+          },
+          "waypoints": [],
+          "labels": [
+            {
+              "id": "rel:meridian.checkout->meridian.payments:label",
+              "text": "create payment",
+              "pathRatio": 0.5,
+              "offset": {
+                "x": 0,
+                "y": 0
+              },
+              "metadata": {}
+            }
+          ],
+          "appearance": {
+            "markerEnd": "arrow"
+          },
+          "semantics": {},
+          "metadata": {
+            "model": {
+              "relationId": "rel:meridian.checkout->meridian.payments"
+            },
+            "dsl": {
+              "line": 44
+            }
+          },
+          "extensions": {}
+        },
+        {
+          "id": "rel:meridian.checkout->meridian.orders",
+          "source": {
+            "nodeId": "meridian.checkout",
+            "portId": null,
+            "anchor": null,
+            "point": null
+          },
+          "target": {
+            "nodeId": "meridian.orders",
+            "portId": null,
+            "anchor": null,
+            "point": null
+          },
+          "route": {
+            "kind": "orthogonal",
+            "ownership": "automatic"
+          },
+          "waypoints": [],
+          "labels": [
+            {
+              "id": "rel:meridian.checkout->meridian.orders:label",
+              "text": "place order",
+              "pathRatio": 0.5,
+              "offset": {
+                "x": 0,
+                "y": 0
+              },
+              "metadata": {}
+            }
+          ],
+          "appearance": {
+            "markerEnd": "arrow"
+          },
+          "semantics": {},
+          "metadata": {
+            "model": {
+              "relationId": "rel:meridian.checkout->meridian.orders"
+            },
+            "dsl": {
+              "line": 45
+            }
+          },
+          "extensions": {}
+        },
+        {
+          "id": "rel:meridian.checkout->tax_ext",
+          "source": {
+            "nodeId": "meridian.checkout",
+            "portId": null,
+            "anchor": null,
+            "point": null
+          },
+          "target": {
+            "nodeId": "tax_ext",
+            "portId": null,
+            "anchor": null,
+            "point": null
+          },
+          "route": {
+            "kind": "orthogonal",
+            "ownership": "automatic"
+          },
+          "waypoints": [],
+          "labels": [
+            {
+              "id": "rel:meridian.checkout->tax_ext:label",
+              "text": "tax quote [REST]",
+              "pathRatio": 0.5,
+              "offset": {
+                "x": 0,
+                "y": 0
+              },
+              "metadata": {}
+            }
+          ],
+          "appearance": {
+            "markerEnd": "arrow"
+          },
+          "semantics": {},
+          "metadata": {
+            "model": {
+              "relationId": "rel:meridian.checkout->tax_ext"
+            },
+            "dsl": {
+              "line": 46
+            }
+          },
+          "extensions": {}
+        },
+        {
+          "id": "rel:meridian.payments->payments_ext",
+          "source": {
+            "nodeId": "meridian.payments",
+            "portId": null,
+            "anchor": null,
+            "point": null
+          },
+          "target": {
+            "nodeId": "payments_ext",
+            "portId": null,
+            "anchor": null,
+            "point": null
+          },
+          "route": {
+            "kind": "orthogonal",
+            "ownership": "automatic"
+          },
+          "waypoints": [],
+          "labels": [
+            {
+              "id": "rel:meridian.payments->payments_ext:label",
+              "text": "authorize and capture\n[HTTPS / API]",
+              "pathRatio": 0.5,
+              "offset": {
+                "x": 0,
+                "y": 0
+              },
+              "metadata": {}
+            }
+          ],
+          "appearance": {
+            "markerEnd": "arrow"
+          },
+          "semantics": {},
+          "metadata": {
+            "model": {
+              "relationId": "rel:meridian.payments->payments_ext"
+            },
+            "dsl": {
+              "line": 47
+            }
+          },
+          "extensions": {}
+        },
+        {
+          "id": "rel:meridian.catalogue->meridian.db",
+          "source": {
+            "nodeId": "meridian.catalogue",
+            "portId": null,
+            "anchor": null,
+            "point": null
+          },
+          "target": {
+            "nodeId": "meridian.db",
+            "portId": null,
+            "anchor": null,
+            "point": null
+          },
+          "route": {
+            "kind": "orthogonal",
+            "ownership": "automatic"
+          },
+          "waypoints": [],
+          "labels": [
+            {
+              "id": "rel:meridian.catalogue->meridian.db:label",
+              "text": "reads products",
+              "pathRatio": 0.5,
+              "offset": {
+                "x": 0,
+                "y": 0
+              },
+              "metadata": {}
+            }
+          ],
+          "appearance": {
+            "markerEnd": "arrow"
+          },
+          "semantics": {},
+          "metadata": {
+            "model": {
+              "relationId": "rel:meridian.catalogue->meridian.db"
+            },
+            "dsl": {
+              "line": 48
+            }
+          },
+          "extensions": {}
+        },
+        {
+          "id": "rel:meridian.catalogue->meridian.assets",
+          "source": {
+            "nodeId": "meridian.catalogue",
+            "portId": null,
+            "anchor": null,
+            "point": null
+          },
+          "target": {
+            "nodeId": "meridian.assets",
+            "portId": null,
+            "anchor": null,
+            "point": null
+          },
+          "route": {
+            "kind": "orthogonal",
+            "ownership": "automatic"
+          },
+          "waypoints": [],
+          "labels": [
+            {
+              "id": "rel:meridian.catalogue->meridian.assets:label",
+              "text": "image URLs",
+              "pathRatio": 0.5,
+              "offset": {
+                "x": 0,
+                "y": 0
+              },
+              "metadata": {}
+            }
+          ],
+          "appearance": {
+            "markerEnd": "arrow"
+          },
+          "semantics": {},
+          "metadata": {
+            "model": {
+              "relationId": "rel:meridian.catalogue->meridian.assets"
+            },
+            "dsl": {
+              "line": 49
+            }
+          },
+          "extensions": {}
+        },
+        {
+          "id": "rel:meridian.catalogue->meridian.index",
+          "source": {
+            "nodeId": "meridian.catalogue",
+            "portId": null,
+            "anchor": null,
+            "point": null
+          },
+          "target": {
+            "nodeId": "meridian.index",
+            "portId": null,
+            "anchor": null,
+            "point": null
+          },
+          "route": {
+            "kind": "orthogonal",
+            "ownership": "automatic"
+          },
+          "waypoints": [],
+          "labels": [
+            {
+              "id": "rel:meridian.catalogue->meridian.index:label",
+              "text": "updates index",
+              "pathRatio": 0.5,
+              "offset": {
+                "x": 0,
+                "y": 0
+              },
+              "metadata": {}
+            }
+          ],
+          "appearance": {
+            "markerEnd": "arrow"
+          },
+          "semantics": {},
+          "metadata": {
+            "model": {
+              "relationId": "rel:meridian.catalogue->meridian.index"
+            },
+            "dsl": {
+              "line": 50
+            }
+          },
+          "extensions": {}
+        },
+        {
+          "id": "rel:meridian.search->meridian.index",
+          "source": {
+            "nodeId": "meridian.search",
+            "portId": null,
+            "anchor": null,
+            "point": null
+          },
+          "target": {
+            "nodeId": "meridian.index",
+            "portId": null,
+            "anchor": null,
+            "point": null
+          },
+          "route": {
+            "kind": "orthogonal",
+            "ownership": "automatic"
+          },
+          "waypoints": [],
+          "labels": [
+            {
+              "id": "rel:meridian.search->meridian.index:label",
+              "text": "queries",
+              "pathRatio": 0.5,
+              "offset": {
+                "x": 0,
+                "y": 0
+              },
+              "metadata": {}
+            }
+          ],
+          "appearance": {
+            "markerEnd": "arrow"
+          },
+          "semantics": {},
+          "metadata": {
+            "model": {
+              "relationId": "rel:meridian.search->meridian.index"
+            },
+            "dsl": {
+              "line": 51
+            }
+          },
+          "extensions": {}
+        },
+        {
+          "id": "rel:meridian.orders->meridian.db",
+          "source": {
+            "nodeId": "meridian.orders",
+            "portId": null,
+            "anchor": null,
+            "point": null
+          },
+          "target": {
+            "nodeId": "meridian.db",
+            "portId": null,
+            "anchor": null,
+            "point": null
+          },
+          "route": {
+            "kind": "orthogonal",
+            "ownership": "automatic"
+          },
+          "waypoints": [],
+          "labels": [
+            {
+              "id": "rel:meridian.orders->meridian.db:label",
+              "text": "order state",
+              "pathRatio": 0.5,
+              "offset": {
+                "x": 0,
+                "y": 0
+              },
+              "metadata": {}
+            }
+          ],
+          "appearance": {
+            "markerEnd": "arrow"
+          },
+          "semantics": {},
+          "metadata": {
+            "model": {
+              "relationId": "rel:meridian.orders->meridian.db"
+            },
+            "dsl": {
+              "line": 52
+            }
+          },
+          "extensions": {}
+        },
+        {
+          "id": "rel:meridian.orders->meridian.bus",
+          "source": {
+            "nodeId": "meridian.orders",
+            "portId": null,
+            "anchor": null,
+            "point": null
+          },
+          "target": {
+            "nodeId": "meridian.bus",
+            "portId": null,
+            "anchor": null,
+            "point": null
+          },
+          "route": {
+            "kind": "orthogonal",
+            "ownership": "automatic"
+          },
+          "waypoints": [],
+          "labels": [
+            {
+              "id": "rel:meridian.orders->meridian.bus:label",
+              "text": "order events",
+              "pathRatio": 0.5,
+              "offset": {
+                "x": 0,
+                "y": 0
+              },
+              "metadata": {}
+            }
+          ],
+          "appearance": {
+            "markerEnd": "arrow"
+          },
+          "semantics": {},
+          "metadata": {
+            "model": {
+              "relationId": "rel:meridian.orders->meridian.bus"
+            },
+            "dsl": {
+              "line": 53
+            }
+          },
+          "extensions": {}
+        },
+        {
+          "id": "rel:meridian.inventory->meridian.bus",
+          "source": {
+            "nodeId": "meridian.inventory",
+            "portId": null,
+            "anchor": null,
+            "point": null
+          },
+          "target": {
+            "nodeId": "meridian.bus",
+            "portId": null,
+            "anchor": null,
+            "point": null
+          },
+          "route": {
+            "kind": "orthogonal",
+            "ownership": "automatic"
+          },
+          "waypoints": [],
+          "labels": [
+            {
+              "id": "rel:meridian.inventory->meridian.bus:label",
+              "text": "stock events",
+              "pathRatio": 0.5,
+              "offset": {
+                "x": 0,
+                "y": 0
+              },
+              "metadata": {}
+            }
+          ],
+          "appearance": {
+            "markerEnd": "arrow"
+          },
+          "semantics": {},
+          "metadata": {
+            "model": {
+              "relationId": "rel:meridian.inventory->meridian.bus"
+            },
+            "dsl": {
+              "line": 54
+            }
+          },
+          "extensions": {}
+        },
+        {
+          "id": "rel:meridian.payments->meridian.bus",
+          "source": {
+            "nodeId": "meridian.payments",
+            "portId": null,
+            "anchor": null,
+            "point": null
+          },
+          "target": {
+            "nodeId": "meridian.bus",
+            "portId": null,
+            "anchor": null,
+            "point": null
+          },
+          "route": {
+            "kind": "orthogonal",
+            "ownership": "automatic"
+          },
+          "waypoints": [],
+          "labels": [
+            {
+              "id": "rel:meridian.payments->meridian.bus:label",
+              "text": "payment events",
+              "pathRatio": 0.5,
+              "offset": {
+                "x": 0,
+                "y": 0
+              },
+              "metadata": {}
+            }
+          ],
+          "appearance": {
+            "markerEnd": "arrow"
+          },
+          "semantics": {},
+          "metadata": {
+            "model": {
+              "relationId": "rel:meridian.payments->meridian.bus"
+            },
+            "dsl": {
+              "line": 55
+            }
+          },
+          "extensions": {}
+        },
+        {
+          "id": "rel:meridian.bus->meridian.notifications",
+          "source": {
+            "nodeId": "meridian.bus",
+            "portId": null,
+            "anchor": null,
+            "point": null
+          },
+          "target": {
+            "nodeId": "meridian.notifications",
+            "portId": null,
+            "anchor": null,
+            "point": null
+          },
+          "route": {
+            "kind": "orthogonal",
+            "ownership": "automatic"
+          },
+          "waypoints": [],
+          "labels": [
+            {
+              "id": "rel:meridian.bus->meridian.notifications:label",
+              "text": "sends notifications",
+              "pathRatio": 0.5,
+              "offset": {
+                "x": 0,
+                "y": 0
+              },
+              "metadata": {}
+            }
+          ],
+          "appearance": {
+            "markerEnd": "arrow"
+          },
+          "semantics": {},
+          "metadata": {
+            "model": {
+              "relationId": "rel:meridian.bus->meridian.notifications"
+            },
+            "dsl": {
+              "line": 56
+            }
+          },
+          "extensions": {}
+        },
+        {
+          "id": "rel:meridian.bus->meridian.orders",
+          "source": {
+            "nodeId": "meridian.bus",
+            "portId": null,
+            "anchor": null,
+            "point": null
+          },
+          "target": {
+            "nodeId": "meridian.orders",
+            "portId": null,
+            "anchor": null,
+            "point": null
+          },
+          "route": {
+            "kind": "orthogonal",
+            "ownership": "automatic"
+          },
+          "waypoints": [],
+          "labels": [
+            {
+              "id": "rel:meridian.bus->meridian.orders:label",
+              "text": "fulfilment updates",
+              "pathRatio": 0.5,
+              "offset": {
+                "x": 0,
+                "y": 0
+              },
+              "metadata": {}
+            }
+          ],
+          "appearance": {
+            "markerEnd": "arrow"
+          },
+          "semantics": {},
+          "metadata": {
+            "model": {
+              "relationId": "rel:meridian.bus->meridian.orders"
+            },
+            "dsl": {
+              "line": 57
+            }
+          },
+          "extensions": {}
+        },
+        {
+          "id": "rel:meridian.notifications->email_ext",
+          "source": {
+            "nodeId": "meridian.notifications",
+            "portId": null,
+            "anchor": null,
+            "point": null
+          },
+          "target": {
+            "nodeId": "email_ext",
+            "portId": null,
+            "anchor": null,
+            "point": null
+          },
+          "route": {
+            "kind": "orthogonal",
+            "ownership": "automatic"
+          },
+          "waypoints": [],
+          "labels": [
+            {
+              "id": "rel:meridian.notifications->email_ext:label",
+              "text": "sends messages",
+              "pathRatio": 0.5,
+              "offset": {
+                "x": 0,
+                "y": 0
+              },
+              "metadata": {}
+            }
+          ],
+          "appearance": {
+            "markerEnd": "arrow"
+          },
+          "semantics": {},
+          "metadata": {
+            "model": {
+              "relationId": "rel:meridian.notifications->email_ext"
+            },
+            "dsl": {
+              "line": 58
+            }
+          },
+          "extensions": {}
+        },
+        {
+          "id": "rel:meridian.orders->delivery_ext",
+          "source": {
+            "nodeId": "meridian.orders",
+            "portId": null,
+            "anchor": null,
+            "point": null
+          },
+          "target": {
+            "nodeId": "delivery_ext",
+            "portId": null,
+            "anchor": null,
+            "point": null
+          },
+          "route": {
+            "kind": "orthogonal",
+            "ownership": "automatic"
+          },
+          "waypoints": [],
+          "labels": [
+            {
+              "id": "rel:meridian.orders->delivery_ext:label",
+              "text": "books delivery\n[HTTPS / API]",
+              "pathRatio": 0.5,
+              "offset": {
+                "x": 0,
+                "y": 0
+              },
+              "metadata": {}
+            }
+          ],
+          "appearance": {
+            "markerEnd": "arrow"
+          },
+          "semantics": {},
+          "metadata": {
+            "model": {
+              "relationId": "rel:meridian.orders->delivery_ext"
+            },
+            "dsl": {
+              "line": 59
+            }
+          },
+          "extensions": {}
+        },
+        {
+          "id": "rel:meridian.inventory->meridian.db",
+          "source": {
+            "nodeId": "meridian.inventory",
+            "portId": null,
+            "anchor": null,
+            "point": null
+          },
+          "target": {
+            "nodeId": "meridian.db",
+            "portId": null,
+            "anchor": null,
+            "point": null
+          },
+          "route": {
+            "kind": "orthogonal",
+            "ownership": "automatic"
+          },
+          "waypoints": [],
+          "labels": [
+            {
+              "id": "rel:meridian.inventory->meridian.db:label",
+              "text": "stock levels",
+              "pathRatio": 0.5,
+              "offset": {
+                "x": 0,
+                "y": 0
+              },
+              "metadata": {}
+            }
+          ],
+          "appearance": {
+            "markerEnd": "arrow"
+          },
+          "semantics": {},
+          "metadata": {
+            "model": {
+              "relationId": "rel:meridian.inventory->meridian.db"
+            },
+            "dsl": {
+              "line": 60
+            }
+          },
+          "extensions": {}
+        }
+      ],
+      "metadata": {
+        "view": {
+          "id": "view:container:meridian"
+        }
+      },
+      "extensions": {}
+    },
+    {
+      "id": "page-605b7f1b",
+      "name": "Overview: Meridian Commerce Platform",
+      "diagramKind": "architecture",
+      "layers": [
+        {
+          "id": "default",
+          "name": "Default",
+          "visible": true,
+          "locked": false
+        }
+      ],
+      "nodes": [
+        {
+          "id": "dsl-1fgeaer-view-context-meridian",
+          "kind": "frame",
+          "parentId": null,
+          "layerId": "default",
+          "zIndex": 0,
+          "transform": {
+            "translation": {
+              "x": 160,
+              "y": 80
+            },
+            "rotationRadians": 0,
+            "scale": {
+              "x": 1,
+              "y": 1
+            }
+          },
+          "size": {
+            "width": 1344,
+            "height": 876
+          },
+          "content": {
+            "label": "Overview: Meridian Commerce Platform",
+            "subLabel": "Dashed: goes through other parts"
+          },
+          "appearance": {},
+          "ports": [],
+          "metadata": {
+            "dsl": {
+              "viewTitle": "Overview: Meridian Commerce Platform",
+              "viewKey": "Dashed: goes through other parts",
+              "arch": {
+                "model": {
+                  "elements": [
+                    {
+                      "id": "customer",
+                      "kind": "person",
+                      "name": "Customer",
+                      "parent": null,
+                      "tags": [],
+                      "desc": "Shops, buys and tracks orders",
+                      "links": [],
+                      "icon": "tabler/user",
+                      "line": 6
+                    },
+                    {
+                      "id": "support",
+                      "kind": "person",
+                      "name": "Support agent",
+                      "parent": null,
+                      "tags": [],
+                      "desc": "Handles returns and order changes",
+                      "links": [],
+                      "icon": "tabler/headset",
+                      "line": 7
+                    },
+                    {
+                      "id": "engineer",
+                      "kind": "person",
+                      "name": "Platform engineer",
+                      "parent": null,
+                      "tags": [],
+                      "desc": "Operates and releases the platform",
+                      "links": [],
+                      "icon": "tabler/terminal-2",
+                      "line": 8
+                    },
+                    {
+                      "id": "meridian",
+                      "kind": "system",
+                      "name": "Meridian Commerce Platform",
+                      "parent": null,
+                      "tags": [],
+                      "links": [],
+                      "line": 10
+                    },
+                    {
+                      "id": "meridian.storefront",
+                      "kind": "container",
+                      "name": "Storefront",
+                      "parent": "meridian",
+                      "tags": [],
+                      "tech": "Next.js",
+                      "desc": "Product pages, cart and checkout UI",
+                      "links": [],
+                      "icon": "tech/react",
+                      "line": 11
+                    },
+                    {
+                      "id": "meridian.gateway",
+                      "kind": "container",
+                      "name": "API gateway",
+                      "parent": "meridian",
+                      "tags": [],
+                      "tech": "Envoy",
+                      "desc": "Routing, authentication and rate limits",
+                      "links": [],
+                      "line": 12
+                    },
+                    {
+                      "id": "meridian.catalogue",
+                      "kind": "container",
+                      "name": "Catalogue service",
+                      "parent": "meridian",
+                      "tags": [],
+                      "tech": "Node.js",
+                      "desc": "Products, prices and availability",
+                      "links": [],
+                      "line": 13
+                    },
+                    {
+                      "id": "meridian.checkout",
+                      "kind": "container",
+                      "name": "Checkout service",
+                      "parent": "meridian",
+                      "tags": [],
+                      "tech": "Go",
+                      "desc": "Cart validation, totals and order placement",
+                      "links": [],
+                      "line": 14
+                    },
+                    {
+                      "id": "meridian.orders",
+                      "kind": "container",
+                      "name": "Order service",
+                      "parent": "meridian",
+                      "tags": [],
+                      "tech": "Java",
+                      "desc": "Order lifecycle and fulfilment state",
+                      "links": [],
+                      "line": 15
+                    },
+                    {
+                      "id": "meridian.payments",
+                      "kind": "container",
+                      "name": "Payment service",
+                      "parent": "meridian",
+                      "tags": [],
+                      "tech": "Kotlin",
+                      "desc": "Payment intents, retries and refunds",
+                      "links": [],
+                      "line": 16
+                    },
+                    {
+                      "id": "meridian.inventory",
+                      "kind": "container",
+                      "name": "Inventory service",
+                      "parent": "meridian",
+                      "tags": [],
+                      "tech": "Go",
+                      "desc": "Stock reservations and replenishment",
+                      "links": [],
+                      "line": 17
+                    },
+                    {
+                      "id": "meridian.search",
+                      "kind": "container",
+                      "name": "Search service",
+                      "parent": "meridian",
+                      "tags": [],
+                      "tech": "OpenSearch",
+                      "desc": "Product search and recommendations",
+                      "links": [],
+                      "line": 18
+                    },
+                    {
+                      "id": "meridian.notifications",
+                      "kind": "container",
+                      "name": "Notification service",
+                      "parent": "meridian",
+                      "tags": [],
+                      "tech": "Node.js",
+                      "desc": "Email and push messages",
+                      "links": [],
+                      "line": 19
+                    },
+                    {
+                      "id": "meridian.bus",
+                      "kind": "queue",
+                      "name": "Event bus",
+                      "parent": "meridian",
+                      "tags": [],
+                      "tech": "Kafka",
+                      "desc": "Order, stock and payment events",
+                      "links": [],
+                      "line": 20
+                    },
+                    {
+                      "id": "meridian.cache",
+                      "kind": "store",
+                      "name": "Session cache",
+                      "parent": "meridian",
+                      "tags": [],
+                      "tech": "Redis",
+                      "desc": "Sessions, carts and hot product data",
+                      "links": [],
+                      "attrs": [
+                        {
+                          "value": "cylinder"
+                        }
+                      ],
+                      "line": 21
+                    },
+                    {
+                      "id": "meridian.db",
+                      "kind": "store",
+                      "name": "Commerce database",
+                      "parent": "meridian",
+                      "tags": [],
+                      "tech": "PostgreSQL",
+                      "desc": "Orders, payments and customers",
+                      "links": [],
+                      "attrs": [
+                        {
+                          "value": "cylinder"
+                        }
+                      ],
+                      "line": 22
+                    },
+                    {
+                      "id": "meridian.index",
+                      "kind": "store",
+                      "name": "Product index",
+                      "parent": "meridian",
+                      "tags": [],
+                      "tech": "OpenSearch",
+                      "desc": "Searchable product catalogue",
+                      "links": [],
+                      "attrs": [
+                        {
+                          "value": "cylinder"
+                        }
+                      ],
+                      "line": 23
+                    },
+                    {
+                      "id": "meridian.assets",
+                      "kind": "store",
+                      "name": "Media bucket",
+                      "parent": "meridian",
+                      "tags": [],
+                      "tech": "S3",
+                      "desc": "Product images and downloadable assets",
+                      "links": [],
+                      "attrs": [
+                        {
+                          "value": "cylinder"
+                        }
+                      ],
+                      "line": 24
+                    },
+                    {
+                      "id": "payments_ext",
+                      "kind": "external",
+                      "name": "Payment provider",
+                      "parent": null,
+                      "tags": [],
+                      "desc": "Card authorisation, capture and refunds",
+                      "links": [],
+                      "icon": "tabler/credit-card",
+                      "line": 27
+                    },
+                    {
+                      "id": "delivery_ext",
+                      "kind": "external",
+                      "name": "Carrier network",
+                      "parent": null,
+                      "tags": [],
+                      "desc": "Labels, tracking and delivery updates",
+                      "links": [],
+                      "icon": "tabler/truck-delivery",
+                      "line": 28
+                    },
+                    {
+                      "id": "email_ext",
+                      "kind": "external",
+                      "name": "Email and push",
+                      "parent": null,
+                      "tags": [],
+                      "desc": "Transactional message delivery",
+                      "links": [],
+                      "icon": "tabler/mail",
+                      "line": 29
+                    },
+                    {
+                      "id": "tax_ext",
+                      "kind": "external",
+                      "name": "Tax engine",
+                      "parent": null,
+                      "tags": [],
+                      "desc": "VAT and sales tax by destination",
+                      "links": [],
+                      "icon": "tabler/calculator",
+                      "line": 30
+                    }
+                  ],
+                  "relations": [
+                    {
+                      "id": "rel:customer->meridian.storefront",
+                      "from": "customer",
+                      "to": "meridian.storefront",
+                      "tags": [],
+                      "label": "browses and buys",
+                      "line": 32
+                    },
+                    {
+                      "id": "rel:support->meridian.orders",
+                      "from": "support",
+                      "to": "meridian.orders",
+                      "tags": [],
+                      "label": "edits and refunds orders",
+                      "line": 33
+                    },
+                    {
+                      "id": "rel:engineer->meridian.gateway",
+                      "from": "engineer",
+                      "to": "meridian.gateway",
+                      "tags": [],
+                      "label": "deploys and monitors",
+                      "line": 34
+                    },
+                    {
+                      "id": "rel:meridian.storefront->meridian.gateway",
+                      "from": "meridian.storefront",
+                      "to": "meridian.gateway",
+                      "tags": [],
+                      "label": "API calls",
+                      "tech": "HTTPS / JSON",
+                      "line": 36
+                    },
+                    {
+                      "id": "rel:meridian.gateway->meridian.catalogue",
+                      "from": "meridian.gateway",
+                      "to": "meridian.catalogue",
+                      "tags": [],
+                      "label": "products",
+                      "line": 37
+                    },
+                    {
+                      "id": "rel:meridian.gateway->meridian.checkout",
+                      "from": "meridian.gateway",
+                      "to": "meridian.checkout",
+                      "tags": [],
+                      "label": "carts and checkout",
+                      "line": 38
+                    },
+                    {
+                      "id": "rel:meridian.gateway->meridian.orders",
+                      "from": "meridian.gateway",
+                      "to": "meridian.orders",
+                      "tags": [],
+                      "label": "order status",
+                      "line": 39
+                    },
+                    {
+                      "id": "rel:meridian.gateway->meridian.search",
+                      "from": "meridian.gateway",
+                      "to": "meridian.search",
+                      "tags": [],
+                      "label": "search queries",
+                      "line": 40
+                    },
+                    {
+                      "id": "rel:meridian.gateway->meridian.cache",
+                      "from": "meridian.gateway",
+                      "to": "meridian.cache",
+                      "tags": [],
+                      "label": "sessions",
+                      "line": 41
+                    },
+                    {
+                      "id": "rel:meridian.checkout->meridian.catalogue",
+                      "from": "meridian.checkout",
+                      "to": "meridian.catalogue",
+                      "tags": [],
+                      "label": "price checks",
+                      "line": 42
+                    },
+                    {
+                      "id": "rel:meridian.checkout->meridian.inventory",
+                      "from": "meridian.checkout",
+                      "to": "meridian.inventory",
+                      "tags": [],
+                      "label": "reserve stock",
+                      "line": 43
+                    },
+                    {
+                      "id": "rel:meridian.checkout->meridian.payments",
+                      "from": "meridian.checkout",
+                      "to": "meridian.payments",
+                      "tags": [],
+                      "label": "create payment",
+                      "line": 44
+                    },
+                    {
+                      "id": "rel:meridian.checkout->meridian.orders",
+                      "from": "meridian.checkout",
+                      "to": "meridian.orders",
+                      "tags": [],
+                      "label": "place order",
+                      "line": 45
+                    },
+                    {
+                      "id": "rel:meridian.checkout->tax_ext",
+                      "from": "meridian.checkout",
+                      "to": "tax_ext",
+                      "tags": [],
+                      "label": "tax quote",
+                      "tech": "REST",
+                      "line": 46
+                    },
+                    {
+                      "id": "rel:meridian.payments->payments_ext",
+                      "from": "meridian.payments",
+                      "to": "payments_ext",
+                      "tags": [],
+                      "label": "authorize and capture",
+                      "tech": "HTTPS / API",
+                      "line": 47
+                    },
+                    {
+                      "id": "rel:meridian.catalogue->meridian.db",
+                      "from": "meridian.catalogue",
+                      "to": "meridian.db",
+                      "tags": [],
+                      "label": "reads products",
+                      "line": 48
+                    },
+                    {
+                      "id": "rel:meridian.catalogue->meridian.assets",
+                      "from": "meridian.catalogue",
+                      "to": "meridian.assets",
+                      "tags": [],
+                      "label": "image URLs",
+                      "line": 49
+                    },
+                    {
+                      "id": "rel:meridian.catalogue->meridian.index",
+                      "from": "meridian.catalogue",
+                      "to": "meridian.index",
+                      "tags": [],
+                      "label": "updates index",
+                      "line": 50
+                    },
+                    {
+                      "id": "rel:meridian.search->meridian.index",
+                      "from": "meridian.search",
+                      "to": "meridian.index",
+                      "tags": [],
+                      "label": "queries",
+                      "line": 51
+                    },
+                    {
+                      "id": "rel:meridian.orders->meridian.db",
+                      "from": "meridian.orders",
+                      "to": "meridian.db",
+                      "tags": [],
+                      "label": "order state",
+                      "line": 52
+                    },
+                    {
+                      "id": "rel:meridian.orders->meridian.bus",
+                      "from": "meridian.orders",
+                      "to": "meridian.bus",
+                      "tags": [],
+                      "label": "order events",
+                      "line": 53
+                    },
+                    {
+                      "id": "rel:meridian.inventory->meridian.bus",
+                      "from": "meridian.inventory",
+                      "to": "meridian.bus",
+                      "tags": [],
+                      "label": "stock events",
+                      "line": 54
+                    },
+                    {
+                      "id": "rel:meridian.payments->meridian.bus",
+                      "from": "meridian.payments",
+                      "to": "meridian.bus",
+                      "tags": [],
+                      "label": "payment events",
+                      "line": 55
+                    },
+                    {
+                      "id": "rel:meridian.bus->meridian.notifications",
+                      "from": "meridian.bus",
+                      "to": "meridian.notifications",
+                      "tags": [],
+                      "label": "sends notifications",
+                      "line": 56
+                    },
+                    {
+                      "id": "rel:meridian.bus->meridian.orders",
+                      "from": "meridian.bus",
+                      "to": "meridian.orders",
+                      "tags": [],
+                      "label": "fulfilment updates",
+                      "line": 57
+                    },
+                    {
+                      "id": "rel:meridian.notifications->email_ext",
+                      "from": "meridian.notifications",
+                      "to": "email_ext",
+                      "tags": [],
+                      "label": "sends messages",
+                      "line": 58
+                    },
+                    {
+                      "id": "rel:meridian.orders->delivery_ext",
+                      "from": "meridian.orders",
+                      "to": "delivery_ext",
+                      "tags": [],
+                      "label": "books delivery",
+                      "tech": "HTTPS / API",
+                      "line": 59
+                    },
+                    {
+                      "id": "rel:meridian.inventory->meridian.db",
+                      "from": "meridian.inventory",
+                      "to": "meridian.db",
+                      "tags": [],
+                      "label": "stock levels",
+                      "line": 60
+                    }
+                  ],
+                  "views": [
+                    {
+                      "id": "view:container:meridian",
+                      "kind": "container",
+                      "name": "Services: Meridian Commerce Platform",
+                      "rules": [],
+                      "of": "meridian",
+                      "line": 64
+                    },
+                    {
+                      "id": "view:context:meridian",
+                      "kind": "context",
+                      "name": "Overview: Meridian Commerce Platform",
+                      "rules": [],
+                      "of": "meridian",
+                      "line": 65
+                    }
+                  ],
+                  "flows": []
+                },
+                "view": "view:context:meridian"
+              },
+              "family": "architecture",
+              "version": 1,
+              "source": "%% ofk 1\narchitecture\ntitle: Meridian Commerce Platform\n\nmodel {\n  customer = person \"Customer\" [icon: tabler/user, desc: \"Shops, buys and tracks orders\"]\n  support = person \"Support agent\" [icon: tabler/headset, desc: \"Handles returns and order changes\"]\n  engineer = person \"Platform engineer\" [icon: tabler/terminal-2, desc: \"Operates and releases the platform\"]\n\n  meridian = system \"Meridian Commerce Platform\" {\n    storefront = container \"Storefront\" [icon: tech/react, tech: Next.js, desc: \"Product pages, cart and checkout UI\"]\n    gateway = container \"API gateway\" [tech: Envoy, desc: \"Routing, authentication and rate limits\"]\n    catalogue = container \"Catalogue service\" [tech: Node.js, desc: \"Products, prices and availability\"]\n    checkout = container \"Checkout service\" [tech: Go, desc: \"Cart validation, totals and order placement\"]\n    orders = container \"Order service\" [tech: Java, desc: \"Order lifecycle and fulfilment state\"]\n    payments = container \"Payment service\" [tech: Kotlin, desc: \"Payment intents, retries and refunds\"]\n    inventory = container \"Inventory service\" [tech: Go, desc: \"Stock reservations and replenishment\"]\n    search = container \"Search service\" [tech: OpenSearch, desc: \"Product search and recommendations\"]\n    notifications = container \"Notification service\" [tech: Node.js, desc: \"Email and push messages\"]\n    bus = queue \"Event bus\" [tech: Kafka, desc: \"Order, stock and payment events\"]\n    cache = store \"Session cache\" [tech: Redis, desc: \"Sessions, carts and hot product data\"]\n    db = store \"Commerce database\" [tech: PostgreSQL, desc: \"Orders, payments and customers\"]\n    index = store \"Product index\" [tech: OpenSearch, desc: \"Searchable product catalogue\"]\n    assets = store \"Media bucket\" [tech: S3, desc: \"Product images and downloadable assets\"]\n  }\n\n  payments_ext = external \"Payment provider\" [icon: tabler/credit-card, desc: \"Card authorisation, capture and refunds\"]\n  delivery_ext = external \"Carrier network\" [icon: tabler/truck-delivery, desc: \"Labels, tracking and delivery updates\"]\n  email_ext = external \"Email and push\" [icon: tabler/mail, desc: \"Transactional message delivery\"]\n  tax_ext = external \"Tax engine\" [icon: tabler/calculator, desc: \"VAT and sales tax by destination\"]\n\n  customer -> meridian.storefront : browses and buys\n  support -> meridian.orders : edits and refunds orders\n  engineer -> meridian.gateway : deploys and monitors\n\n  meridian.storefront -> meridian.gateway : API calls [tech: \"HTTPS / JSON\"]\n  meridian.gateway -> meridian.catalogue : products\n  meridian.gateway -> meridian.checkout : carts and checkout\n  meridian.gateway -> meridian.orders : order status\n  meridian.gateway -> meridian.search : search queries\n  meridian.gateway -> meridian.cache : sessions\n  meridian.checkout -> meridian.catalogue : price checks\n  meridian.checkout -> meridian.inventory : reserve stock\n  meridian.checkout -> meridian.payments : create payment\n  meridian.checkout -> meridian.orders : place order\n  meridian.checkout -> tax_ext : tax quote [tech: REST]\n  meridian.payments -> payments_ext : authorize and capture [tech: \"HTTPS / API\"]\n  meridian.catalogue -> meridian.db : reads products\n  meridian.catalogue -> meridian.assets : image URLs\n  meridian.catalogue -> meridian.index : updates index\n  meridian.search -> meridian.index : queries\n  meridian.orders -> meridian.db : order state\n  meridian.orders -> meridian.bus : order events\n  meridian.inventory -> meridian.bus : stock events\n  meridian.payments -> meridian.bus : payment events\n  meridian.bus -> meridian.notifications : sends notifications\n  meridian.bus -> meridian.orders : fulfilment updates\n  meridian.notifications -> email_ext : sends messages\n  meridian.orders -> delivery_ext : books delivery [tech: \"HTTPS / API\"]\n  meridian.inventory -> meridian.db : stock levels\n}\n\nviews {\n  view container of meridian\n  view context of meridian\n}\n",
+              "hash": "u7ih7y",
+              "title": "Meridian Commerce Platform",
+              "autoIcons": true
+            }
+          },
+          "extensions": {}
+        },
+        {
+          "id": "customer",
+          "kind": "architecture",
+          "parentId": "dsl-1fgeaer-view-context-meridian",
+          "layerId": "default",
+          "zIndex": 1,
+          "transform": {
+            "translation": {
+              "x": 28,
+              "y": 262
+            },
+            "rotationRadians": 0,
+            "scale": {
+              "x": 1,
+              "y": 1
+            }
+          },
+          "size": {
+            "width": 240,
+            "height": 152
+          },
+          "content": {
+            "label": "Customer",
+            "subLabel": "[Person]\nShops, buys and tracks orders",
+            "color": "violet",
+            "archKindColor": "violet",
+            "icon": "tabler/user",
+            "archProvider": "tabler",
+            "archProviderLabel": "Person",
+            "archResourceType": "",
+            "archEnvironment": "Shops, buys and tracks orders",
+            "archIconPackId": "tabler-outline-v3",
+            "archIconShapeId": "user",
+            "assetPresentation": "card"
+          },
+          "appearance": {},
+          "ports": [],
+          "metadata": {
+            "model": {
+              "elementId": "customer",
+              "desc": "Shops, buys and tracks orders"
+            }
+          },
+          "extensions": {}
+        },
+        {
+          "id": "support",
+          "kind": "architecture",
+          "parentId": "dsl-1fgeaer-view-context-meridian",
+          "layerId": "default",
+          "zIndex": 2,
+          "transform": {
+            "translation": {
+              "x": 28,
+              "y": 462
+            },
+            "rotationRadians": 0,
+            "scale": {
+              "x": 1,
+              "y": 1
+            }
+          },
+          "size": {
+            "width": 240,
+            "height": 152
+          },
+          "content": {
+            "label": "Support agent",
+            "subLabel": "[Person]\nHandles returns and order changes",
+            "color": "violet",
+            "archKindColor": "violet",
+            "icon": "tabler/headset",
+            "archProvider": "tabler",
+            "archProviderLabel": "Person",
+            "archResourceType": "",
+            "archEnvironment": "Handles returns and order changes",
+            "archIconPackId": "tabler-outline-v3",
+            "archIconShapeId": "headset",
+            "assetPresentation": "card"
+          },
+          "appearance": {},
+          "ports": [],
+          "metadata": {
+            "model": {
+              "elementId": "support",
+              "desc": "Handles returns and order changes"
+            }
+          },
+          "extensions": {}
+        },
+        {
+          "id": "engineer",
+          "kind": "architecture",
+          "parentId": "dsl-1fgeaer-view-context-meridian",
+          "layerId": "default",
+          "zIndex": 3,
+          "transform": {
+            "translation": {
+              "x": 28,
+              "y": 662
+            },
+            "rotationRadians": 0,
+            "scale": {
+              "x": 1,
+              "y": 1
+            }
+          },
+          "size": {
+            "width": 240,
+            "height": 152
+          },
+          "content": {
+            "label": "Platform engineer",
+            "subLabel": "[Person]\nOperates and releases the platform",
+            "color": "violet",
+            "archKindColor": "violet",
+            "icon": "tabler/terminal-2",
+            "archProvider": "tabler",
+            "archProviderLabel": "Person",
+            "archResourceType": "",
+            "archEnvironment": "Operates and releases the platform",
+            "archIconPackId": "tabler-outline-v3",
+            "archIconShapeId": "terminal-2",
+            "assetPresentation": "card"
+          },
+          "appearance": {},
+          "ports": [],
+          "metadata": {
+            "model": {
+              "elementId": "engineer",
+              "desc": "Operates and releases the platform"
+            }
+          },
+          "extensions": {}
+        },
+        {
+          "id": "meridian",
+          "kind": "process",
+          "parentId": "dsl-1fgeaer-view-context-meridian",
+          "layerId": "default",
+          "zIndex": 4,
+          "transform": {
+            "translation": {
+              "x": 549,
+              "y": 322
+            },
+            "rotationRadians": 0,
+            "scale": {
+              "x": 1,
+              "y": 1
+            }
+          },
+          "size": {
+            "width": 236,
+            "height": 66
+          },
+          "content": {
+            "label": "Meridian Commerce Platform",
+            "shape": "rectangle",
+            "subLabel": "[Software system]"
+          },
+          "appearance": {
+            "fill": "#eff6ff",
+            "stroke": "#60a5fa",
+            "textColor": "#1e293b"
+          },
+          "ports": [],
+          "metadata": {
+            "model": {
+              "elementId": "meridian"
+            }
+          },
+          "extensions": {}
+        },
+        {
+          "id": "payments_ext",
+          "kind": "architecture",
+          "parentId": "dsl-1fgeaer-view-context-meridian",
+          "layerId": "default",
+          "zIndex": 5,
+          "transform": {
+            "translation": {
+              "x": 1076,
+              "y": 272
+            },
+            "rotationRadians": 0,
+            "scale": {
+              "x": 1,
+              "y": 1
+            }
+          },
+          "size": {
+            "width": 240,
+            "height": 152
+          },
+          "content": {
+            "label": "Payment provider",
+            "subLabel": "[External system]\nCard authorisation, capture and refunds",
+            "color": "slate",
+            "archKindColor": "slate",
+            "icon": "tabler/credit-card",
+            "archProvider": "tabler",
+            "archProviderLabel": "External system",
+            "archResourceType": "",
+            "archEnvironment": "Card authorisation, capture and refunds",
+            "archIconPackId": "tabler-outline-v3",
+            "archIconShapeId": "credit-card",
+            "assetPresentation": "card"
+          },
+          "appearance": {},
+          "ports": [],
+          "metadata": {
+            "model": {
+              "elementId": "payments_ext",
+              "desc": "Card authorisation, capture and refunds"
+            }
+          },
+          "extensions": {}
+        },
+        {
+          "id": "delivery_ext",
+          "kind": "architecture",
+          "parentId": "dsl-1fgeaer-view-context-meridian",
+          "layerId": "default",
+          "zIndex": 6,
+          "transform": {
+            "translation": {
+              "x": 1076,
+              "y": 672
+            },
+            "rotationRadians": 0,
+            "scale": {
+              "x": 1,
+              "y": 1
+            }
+          },
+          "size": {
+            "width": 240,
+            "height": 152
+          },
+          "content": {
+            "label": "Carrier network",
+            "subLabel": "[External system]\nLabels, tracking and delivery updates",
+            "color": "slate",
+            "archKindColor": "slate",
+            "icon": "tabler/truck-delivery",
+            "archProvider": "tabler",
+            "archProviderLabel": "External system",
+            "archResourceType": "",
+            "archEnvironment": "Labels, tracking and delivery updates",
+            "archIconPackId": "tabler-outline-v3",
+            "archIconShapeId": "truck-delivery",
+            "assetPresentation": "card"
+          },
+          "appearance": {},
+          "ports": [],
+          "metadata": {
+            "model": {
+              "elementId": "delivery_ext",
+              "desc": "Labels, tracking and delivery updates"
+            }
+          },
+          "extensions": {}
+        },
+        {
+          "id": "email_ext",
+          "kind": "architecture",
+          "parentId": "dsl-1fgeaer-view-context-meridian",
+          "layerId": "default",
+          "zIndex": 7,
+          "transform": {
+            "translation": {
+              "x": 1076,
+              "y": 472
+            },
+            "rotationRadians": 0,
+            "scale": {
+              "x": 1,
+              "y": 1
+            }
+          },
+          "size": {
+            "width": 240,
+            "height": 152
+          },
+          "content": {
+            "label": "Email and push",
+            "subLabel": "[External system]\nTransactional message delivery",
+            "color": "slate",
+            "archKindColor": "slate",
+            "icon": "tabler/mail",
+            "archProvider": "tabler",
+            "archProviderLabel": "External system",
+            "archResourceType": "",
+            "archEnvironment": "Transactional message delivery",
+            "archIconPackId": "tabler-outline-v3",
+            "archIconShapeId": "mail",
+            "assetPresentation": "card"
+          },
+          "appearance": {},
+          "ports": [],
+          "metadata": {
+            "model": {
+              "elementId": "email_ext",
+              "desc": "Transactional message delivery"
+            }
+          },
+          "extensions": {}
+        },
+        {
+          "id": "tax_ext",
+          "kind": "architecture",
+          "parentId": "dsl-1fgeaer-view-context-meridian",
+          "layerId": "default",
+          "zIndex": 8,
+          "transform": {
+            "translation": {
+              "x": 1076,
+              "y": 72
+            },
+            "rotationRadians": 0,
+            "scale": {
+              "x": 1,
+              "y": 1
+            }
+          },
+          "size": {
+            "width": 240,
+            "height": 152
+          },
+          "content": {
+            "label": "Tax engine",
+            "subLabel": "[External system]\nVAT and sales tax by destination",
+            "color": "slate",
+            "archKindColor": "slate",
+            "icon": "tabler/calculator",
+            "archProvider": "tabler",
+            "archProviderLabel": "External system",
+            "archResourceType": "",
+            "archEnvironment": "VAT and sales tax by destination",
+            "archIconPackId": "tabler-outline-v3",
+            "archIconShapeId": "calculator",
+            "assetPresentation": "card"
+          },
+          "appearance": {},
+          "ports": [],
+          "metadata": {
+            "model": {
+              "elementId": "tax_ext",
+              "desc": "VAT and sales tax by destination"
+            }
+          },
+          "extensions": {}
+        }
+      ],
+      "connectors": [
+        {
+          "id": "rel:customer->meridian.storefront@customer->meridian",
+          "source": {
+            "nodeId": "customer",
+            "portId": null,
+            "anchor": null,
+            "point": null
+          },
+          "target": {
+            "nodeId": "meridian",
+            "portId": null,
+            "anchor": null,
+            "point": null
+          },
+          "route": {
+            "kind": "orthogonal",
+            "ownership": "automatic"
+          },
+          "waypoints": [],
+          "labels": [
+            {
+              "id": "rel:customer->meridian.storefront@customer->meridian:label",
+              "text": "browses and buys",
+              "pathRatio": 0.5,
+              "offset": {
+                "x": 0,
+                "y": 0
+              },
+              "metadata": {}
+            }
+          ],
+          "appearance": {
+            "markerEnd": "arrow",
+            "dashPattern": "dashed"
+          },
+          "semantics": {},
+          "metadata": {
+            "model": {
+              "relationId": "rel:customer->meridian.storefront",
+              "implied": true
+            },
+            "dsl": {
+              "line": 32
+            }
+          },
+          "extensions": {}
+        },
+        {
+          "id": "rel:support->meridian.orders@support->meridian",
+          "source": {
+            "nodeId": "support",
+            "portId": null,
+            "anchor": null,
+            "point": null
+          },
+          "target": {
+            "nodeId": "meridian",
+            "portId": null,
+            "anchor": null,
+            "point": null
+          },
+          "route": {
+            "kind": "orthogonal",
+            "ownership": "automatic"
+          },
+          "waypoints": [],
+          "labels": [
+            {
+              "id": "rel:support->meridian.orders@support->meridian:label",
+              "text": "edits and refunds orders",
+              "pathRatio": 0.5,
+              "offset": {
+                "x": 0,
+                "y": 0
+              },
+              "metadata": {}
+            }
+          ],
+          "appearance": {
+            "markerEnd": "arrow",
+            "dashPattern": "dashed"
+          },
+          "semantics": {},
+          "metadata": {
+            "model": {
+              "relationId": "rel:support->meridian.orders",
+              "implied": true
+            },
+            "dsl": {
+              "line": 33
+            }
+          },
+          "extensions": {}
+        },
+        {
+          "id": "rel:engineer->meridian.gateway@engineer->meridian",
+          "source": {
+            "nodeId": "engineer",
+            "portId": null,
+            "anchor": null,
+            "point": null
+          },
+          "target": {
+            "nodeId": "meridian",
+            "portId": null,
+            "anchor": null,
+            "point": null
+          },
+          "route": {
+            "kind": "orthogonal",
+            "ownership": "automatic"
+          },
+          "waypoints": [],
+          "labels": [
+            {
+              "id": "rel:engineer->meridian.gateway@engineer->meridian:label",
+              "text": "deploys and monitors",
+              "pathRatio": 0.5,
+              "offset": {
+                "x": 0,
+                "y": 0
+              },
+              "metadata": {}
+            }
+          ],
+          "appearance": {
+            "markerEnd": "arrow",
+            "dashPattern": "dashed"
+          },
+          "semantics": {},
+          "metadata": {
+            "model": {
+              "relationId": "rel:engineer->meridian.gateway",
+              "implied": true
+            },
+            "dsl": {
+              "line": 34
+            }
+          },
+          "extensions": {}
+        },
+        {
+          "id": "rel:meridian.checkout->tax_ext@meridian->tax_ext",
+          "source": {
+            "nodeId": "meridian",
+            "portId": null,
+            "anchor": null,
+            "point": null
+          },
+          "target": {
+            "nodeId": "tax_ext",
+            "portId": null,
+            "anchor": null,
+            "point": null
+          },
+          "route": {
+            "kind": "orthogonal",
+            "ownership": "automatic"
+          },
+          "waypoints": [],
+          "labels": [
+            {
+              "id": "rel:meridian.checkout->tax_ext@meridian->tax_ext:label",
+              "text": "tax quote [REST]",
+              "pathRatio": 0.5,
+              "offset": {
+                "x": 0,
+                "y": 0
+              },
+              "metadata": {}
+            }
+          ],
+          "appearance": {
+            "markerEnd": "arrow",
+            "dashPattern": "dashed"
+          },
+          "semantics": {},
+          "metadata": {
+            "model": {
+              "relationId": "rel:meridian.checkout->tax_ext",
+              "implied": true
+            },
+            "dsl": {
+              "line": 46
+            }
+          },
+          "extensions": {}
+        },
+        {
+          "id": "rel:meridian.payments->payments_ext@meridian->payments_ext",
+          "source": {
+            "nodeId": "meridian",
+            "portId": null,
+            "anchor": null,
+            "point": null
+          },
+          "target": {
+            "nodeId": "payments_ext",
+            "portId": null,
+            "anchor": null,
+            "point": null
+          },
+          "route": {
+            "kind": "orthogonal",
+            "ownership": "automatic"
+          },
+          "waypoints": [],
+          "labels": [
+            {
+              "id": "rel:meridian.payments->payments_ext@meridian->payments_ext:label",
+              "text": "authorize and capture\n[HTTPS / API]",
+              "pathRatio": 0.5,
+              "offset": {
+                "x": 0,
+                "y": 0
+              },
+              "metadata": {}
+            }
+          ],
+          "appearance": {
+            "markerEnd": "arrow",
+            "dashPattern": "dashed"
+          },
+          "semantics": {},
+          "metadata": {
+            "model": {
+              "relationId": "rel:meridian.payments->payments_ext",
+              "implied": true
+            },
+            "dsl": {
+              "line": 47
+            }
+          },
+          "extensions": {}
+        },
+        {
+          "id": "rel:meridian.notifications->email_ext@meridian->email_ext",
+          "source": {
+            "nodeId": "meridian",
+            "portId": null,
+            "anchor": null,
+            "point": null
+          },
+          "target": {
+            "nodeId": "email_ext",
+            "portId": null,
+            "anchor": null,
+            "point": null
+          },
+          "route": {
+            "kind": "orthogonal",
+            "ownership": "automatic"
+          },
+          "waypoints": [],
+          "labels": [
+            {
+              "id": "rel:meridian.notifications->email_ext@meridian->email_ext:label",
+              "text": "sends messages",
+              "pathRatio": 0.5,
+              "offset": {
+                "x": 0,
+                "y": 0
+              },
+              "metadata": {}
+            }
+          ],
+          "appearance": {
+            "markerEnd": "arrow",
+            "dashPattern": "dashed"
+          },
+          "semantics": {},
+          "metadata": {
+            "model": {
+              "relationId": "rel:meridian.notifications->email_ext",
+              "implied": true
+            },
+            "dsl": {
+              "line": 58
+            }
+          },
+          "extensions": {}
+        },
+        {
+          "id": "rel:meridian.orders->delivery_ext@meridian->delivery_ext",
+          "source": {
+            "nodeId": "meridian",
+            "portId": null,
+            "anchor": null,
+            "point": null
+          },
+          "target": {
+            "nodeId": "delivery_ext",
+            "portId": null,
+            "anchor": null,
+            "point": null
+          },
+          "route": {
+            "kind": "orthogonal",
+            "ownership": "automatic"
+          },
+          "waypoints": [],
+          "labels": [
+            {
+              "id": "rel:meridian.orders->delivery_ext@meridian->delivery_ext:label",
+              "text": "books delivery\n[HTTPS / API]",
+              "pathRatio": 0.5,
+              "offset": {
+                "x": 0,
+                "y": 0
+              },
+              "metadata": {}
+            }
+          ],
+          "appearance": {
+            "markerEnd": "arrow",
+            "dashPattern": "dashed"
+          },
+          "semantics": {},
+          "metadata": {
+            "model": {
+              "relationId": "rel:meridian.orders->delivery_ext",
+              "implied": true
+            },
+            "dsl": {
+              "line": 59
+            }
+          },
+          "extensions": {}
+        }
+      ],
+      "metadata": {
+        "view": {
+          "id": "view:context:meridian"
+        }
+      },
+      "extensions": {}
+    }
+  ],
+  "metadata": {},
+  "extensions": {}
+}

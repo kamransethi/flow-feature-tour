@@ -1,0 +1,74 @@
+<mxfile host="app.diagrams.net" modified="2026-12-23T00:00:00.000Z" agent="Flow feature tour" version="24.7.17" type="device">
+  <diagram id="meridian-context" name="System context">
+    <mxGraphModel dx="1120" dy="640" grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="1120" pageHeight="640" math="0" shadow="1">
+      <root>
+        <mxCell id="0" />
+        <mxCell id="1" parent="0" />
+        <mxCell id="title" value="Meridian Commerce — system context" style="text;html=1;strokeColor=none;fillColor=none;align=left;verticalAlign=middle;fontSize=24;fontStyle=1;fontColor=#0f172a;" vertex="1" parent="1">
+          <mxGeometry x="36" y="24" width="520" height="36" as="geometry" />
+        </mxCell>
+        <mxCell id="subtitle" value="Who uses the platform, and which external services it depends on" style="text;html=1;strokeColor=none;fillColor=none;align=left;verticalAlign=middle;fontSize=13;fontColor=#64748b;" vertex="1" parent="1">
+          <mxGeometry x="36" y="58" width="520" height="24" as="geometry" />
+        </mxCell>
+        <mxCell id="peopleLabel" value="PEOPLE" style="text;html=1;strokeColor=none;fillColor=none;align=left;fontSize=11;fontStyle=1;fontColor=#64748b;" vertex="1" parent="1">
+          <mxGeometry x="36" y="100" width="120" height="20" as="geometry" />
+        </mxCell>
+        <mxCell id="systemLabel" value="SYSTEM" style="text;html=1;strokeColor=none;fillColor=none;align=left;fontSize=11;fontStyle=1;fontColor=#64748b;" vertex="1" parent="1">
+          <mxGeometry x="420" y="100" width="120" height="20" as="geometry" />
+        </mxCell>
+        <mxCell id="externalLabel" value="EXTERNAL SYSTEMS" style="text;html=1;strokeColor=none;fillColor=none;align=left;fontSize=11;fontStyle=1;fontColor=#64748b;" vertex="1" parent="1">
+          <mxGeometry x="806" y="100" width="160" height="20" as="geometry" />
+        </mxCell>
+
+        <mxCell id="customer" value="Customer&#10;Browses, buys and tracks orders" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#fff7ed;strokeColor=#fb923c;fontColor=#0f172a;fontSize=13;align=left;spacingLeft=16;arcSize=16;" vertex="1" parent="1">
+          <mxGeometry x="36" y="132" width="220" height="96" as="geometry" />
+        </mxCell>
+        <mxCell id="support" value="Support agent&#10;Edits and refunds orders" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#fff7ed;strokeColor=#fb923c;fontColor=#0f172a;fontSize=13;align=left;spacingLeft=16;arcSize=16;" vertex="1" parent="1">
+          <mxGeometry x="36" y="252" width="220" height="96" as="geometry" />
+        </mxCell>
+        <mxCell id="engineer" value="Platform engineer&#10;Deploys and monitors the stack" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#fff7ed;strokeColor=#fb923c;fontColor=#0f172a;fontSize=13;align=left;spacingLeft=16;arcSize=16;" vertex="1" parent="1">
+          <mxGeometry x="36" y="372" width="220" height="96" as="geometry" />
+        </mxCell>
+
+        <mxCell id="platform" value="Meridian Commerce Platform&#10;Storefront · API gateway · Checkout · Orders&#10;Catalogue · Payments · Event bus · Data stores" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#eff6ff;strokeColor=#6366f1;fontColor=#0f172a;fontSize=14;fontStyle=1;align=center;arcSize=10;strokeWidth=1.8;" vertex="1" parent="1">
+          <mxGeometry x="420" y="132" width="320" height="336" as="geometry" />
+        </mxCell>
+
+        <mxCell id="payments" value="Payment provider&#10;Card authorisation, capture and refunds" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#ffffff;strokeColor=#94a3b8;fontColor=#0f172a;fontSize=13;align=left;spacingLeft=16;arcSize=18;" vertex="1" parent="1">
+          <mxGeometry x="806" y="132" width="270" height="72" as="geometry" />
+        </mxCell>
+        <mxCell id="tax" value="Tax engine&#10;VAT and sales tax by destination" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#ffffff;strokeColor=#94a3b8;fontColor=#0f172a;fontSize=13;align=left;spacingLeft=16;arcSize=18;" vertex="1" parent="1">
+          <mxGeometry x="806" y="220" width="270" height="72" as="geometry" />
+        </mxCell>
+        <mxCell id="carrier" value="Carrier network&#10;Labels, tracking and delivery updates" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#ffffff;strokeColor=#94a3b8;fontColor=#0f172a;fontSize=13;align=left;spacingLeft=16;arcSize=18;" vertex="1" parent="1">
+          <mxGeometry x="806" y="308" width="270" height="72" as="geometry" />
+        </mxCell>
+        <mxCell id="email" value="Email &amp; push&#10;Transactional message delivery" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#ffffff;strokeColor=#94a3b8;fontColor=#0f172a;fontSize=13;align=left;spacingLeft=16;arcSize=18;" vertex="1" parent="1">
+          <mxGeometry x="806" y="396" width="270" height="72" as="geometry" />
+        </mxCell>
+
+        <mxCell id="e1" value="browses and buys" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;strokeColor=#64748b;fontColor=#475569;fontSize=10;" edge="1" parent="1" source="customer" target="platform">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e2" value="supports orders" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;strokeColor=#64748b;fontColor=#475569;fontSize=10;" edge="1" parent="1" source="support" target="platform">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e3" value="deploys" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;strokeColor=#64748b;fontColor=#475569;fontSize=10;" edge="1" parent="1" source="engineer" target="platform">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e4" value="authorize" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;strokeColor=#64748b;fontColor=#475569;fontSize=10;" edge="1" parent="1" source="platform" target="payments">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e5" value="tax quote" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;strokeColor=#64748b;fontColor=#475569;fontSize=10;" edge="1" parent="1" source="platform" target="tax">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e6" value="book delivery" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;strokeColor=#64748b;fontColor=#475569;fontSize=10;" edge="1" parent="1" source="platform" target="carrier">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e7" value="send messages" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;strokeColor=#64748b;fontColor=#475569;fontSize=10;" edge="1" parent="1" source="platform" target="email">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+      </root>
+    </mxGraphModel>
+  </diagram>
+</mxfile>

@@ -1,0 +1,262 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<bpmn:definitions xmlns:bpmn="http://www.omg.org/spec/BPMN/20100524/MODEL" xmlns:bpmndi="http://www.omg.org/spec/BPMN/20100524/DI" xmlns:dc="http://www.omg.org/spec/DD/20100524/DC" xmlns:di="http://www.omg.org/spec/DD/20100524/DI" id="Definitions_OrderFulfilment" targetNamespace="http://flow.local/bpmn/order-fulfilment">
+  <bpmn:collaboration id="Collaboration_OrderFulfilment">
+    <bpmn:participant id="Participant_Retailer" name="Meridian online store — order fulfilment" processRef="Process_OrderFulfilment" />
+  </bpmn:collaboration>
+  <bpmn:process id="Process_OrderFulfilment" isExecutable="false">
+    <bpmn:laneSet id="LaneSet_OrderFulfilment">
+      <bpmn:lane id="Lane_Sales" name="Sales &amp; customer">
+        <bpmn:flowNodeRef>Start_OrderPlaced</bpmn:flowNodeRef>
+        <bpmn:flowNodeRef>Task_ValidateOrder</bpmn:flowNodeRef>
+        <bpmn:flowNodeRef>Gateway_Stock</bpmn:flowNodeRef>
+        <bpmn:flowNodeRef>Task_SendConfirmation</bpmn:flowNodeRef>
+        <bpmn:flowNodeRef>End_Fulfilled</bpmn:flowNodeRef>
+      </bpmn:lane>
+      <bpmn:lane id="Lane_Warehouse" name="Warehouse">
+        <bpmn:flowNodeRef>Task_ReserveStock</bpmn:flowNodeRef>
+        <bpmn:flowNodeRef>Task_PickPack</bpmn:flowNodeRef>
+        <bpmn:flowNodeRef>Task_BookCarrier</bpmn:flowNodeRef>
+      </bpmn:lane>
+      <bpmn:lane id="Lane_Finance" name="Finance">
+        <bpmn:flowNodeRef>Task_ChargePayment</bpmn:flowNodeRef>
+        <bpmn:flowNodeRef>Gateway_Payment</bpmn:flowNodeRef>
+      </bpmn:lane>
+      <bpmn:lane id="Lane_Exceptions" name="Exceptions">
+        <bpmn:flowNodeRef>Task_NotifyBackorder</bpmn:flowNodeRef>
+        <bpmn:flowNodeRef>End_Backordered</bpmn:flowNodeRef>
+        <bpmn:flowNodeRef>Task_RefundAndNotify</bpmn:flowNodeRef>
+        <bpmn:flowNodeRef>End_Cancelled</bpmn:flowNodeRef>
+      </bpmn:lane>
+    </bpmn:laneSet>
+
+    <bpmn:startEvent id="Start_OrderPlaced" name="Order placed">
+      <bpmn:outgoing>Flow_1_OrderPlaced</bpmn:outgoing>
+    </bpmn:startEvent>
+    <bpmn:task id="Task_ValidateOrder" name="Validate order">
+      <bpmn:incoming>Flow_1_OrderPlaced</bpmn:incoming>
+      <bpmn:outgoing>Flow_2_OrderValidated</bpmn:outgoing>
+    </bpmn:task>
+    <bpmn:exclusiveGateway id="Gateway_Stock" name="Stock available?">
+      <bpmn:incoming>Flow_2_OrderValidated</bpmn:incoming>
+      <bpmn:outgoing>Flow_3_StockYes</bpmn:outgoing>
+      <bpmn:outgoing>Flow_4_StockNo</bpmn:outgoing>
+    </bpmn:exclusiveGateway>
+    <bpmn:task id="Task_ReserveStock" name="Reserve stock">
+      <bpmn:incoming>Flow_3_StockYes</bpmn:incoming>
+      <bpmn:outgoing>Flow_5_StockReserved</bpmn:outgoing>
+    </bpmn:task>
+    <bpmn:task id="Task_PickPack" name="Pick &amp; pack">
+      <bpmn:incoming>Flow_5_StockReserved</bpmn:incoming>
+      <bpmn:outgoing>Flow_6_Packed</bpmn:outgoing>
+    </bpmn:task>
+    <bpmn:task id="Task_BookCarrier" name="Book carrier">
+      <bpmn:incoming>Flow_6_Packed</bpmn:incoming>
+      <bpmn:outgoing>Flow_7_CarrierBooked</bpmn:outgoing>
+    </bpmn:task>
+    <bpmn:task id="Task_ChargePayment" name="Charge payment">
+      <bpmn:incoming>Flow_7_CarrierBooked</bpmn:incoming>
+      <bpmn:outgoing>Flow_8_PaymentCharged</bpmn:outgoing>
+    </bpmn:task>
+    <bpmn:exclusiveGateway id="Gateway_Payment" name="Payment approved?">
+      <bpmn:incoming>Flow_8_PaymentCharged</bpmn:incoming>
+      <bpmn:outgoing>Flow_9_PaymentYes</bpmn:outgoing>
+      <bpmn:outgoing>Flow_10_PaymentNo</bpmn:outgoing>
+    </bpmn:exclusiveGateway>
+    <bpmn:task id="Task_SendConfirmation" name="Send confirmation">
+      <bpmn:incoming>Flow_9_PaymentYes</bpmn:incoming>
+      <bpmn:outgoing>Flow_11_Confirmed</bpmn:outgoing>
+    </bpmn:task>
+    <bpmn:endEvent id="End_Fulfilled" name="Order fulfilled">
+      <bpmn:incoming>Flow_11_Confirmed</bpmn:incoming>
+    </bpmn:endEvent>
+    <bpmn:task id="Task_NotifyBackorder" name="Notify backorder">
+      <bpmn:incoming>Flow_4_StockNo</bpmn:incoming>
+      <bpmn:outgoing>Flow_12_Backordered</bpmn:outgoing>
+    </bpmn:task>
+    <bpmn:endEvent id="End_Backordered" name="Awaiting restock">
+      <bpmn:incoming>Flow_12_Backordered</bpmn:incoming>
+    </bpmn:endEvent>
+    <bpmn:task id="Task_RefundAndNotify" name="Refund &amp; notify">
+      <bpmn:incoming>Flow_10_PaymentNo</bpmn:incoming>
+      <bpmn:outgoing>Flow_13_Cancelled</bpmn:outgoing>
+    </bpmn:task>
+    <bpmn:endEvent id="End_Cancelled" name="Order cancelled">
+      <bpmn:incoming>Flow_13_Cancelled</bpmn:incoming>
+    </bpmn:endEvent>
+
+    <bpmn:sequenceFlow id="Flow_1_OrderPlaced" sourceRef="Start_OrderPlaced" targetRef="Task_ValidateOrder" />
+    <bpmn:sequenceFlow id="Flow_2_OrderValidated" sourceRef="Task_ValidateOrder" targetRef="Gateway_Stock" />
+    <bpmn:sequenceFlow id="Flow_3_StockYes" name="Yes" sourceRef="Gateway_Stock" targetRef="Task_ReserveStock" />
+    <bpmn:sequenceFlow id="Flow_4_StockNo" name="No" sourceRef="Gateway_Stock" targetRef="Task_NotifyBackorder" />
+    <bpmn:sequenceFlow id="Flow_5_StockReserved" sourceRef="Task_ReserveStock" targetRef="Task_PickPack" />
+    <bpmn:sequenceFlow id="Flow_6_Packed" sourceRef="Task_PickPack" targetRef="Task_BookCarrier" />
+    <bpmn:sequenceFlow id="Flow_7_CarrierBooked" sourceRef="Task_BookCarrier" targetRef="Task_ChargePayment" />
+    <bpmn:sequenceFlow id="Flow_8_PaymentCharged" sourceRef="Task_ChargePayment" targetRef="Gateway_Payment" />
+    <bpmn:sequenceFlow id="Flow_9_PaymentYes" name="Yes" sourceRef="Gateway_Payment" targetRef="Task_SendConfirmation" />
+    <bpmn:sequenceFlow id="Flow_10_PaymentNo" name="No" sourceRef="Gateway_Payment" targetRef="Task_RefundAndNotify" />
+    <bpmn:sequenceFlow id="Flow_11_Confirmed" sourceRef="Task_SendConfirmation" targetRef="End_Fulfilled" />
+    <bpmn:sequenceFlow id="Flow_12_Backordered" sourceRef="Task_NotifyBackorder" targetRef="End_Backordered" />
+    <bpmn:sequenceFlow id="Flow_13_Cancelled" sourceRef="Task_RefundAndNotify" targetRef="End_Cancelled" />
+  </bpmn:process>
+
+  <bpmndi:BPMNDiagram id="BPMNDiagram_OrderFulfilment">
+    <bpmndi:BPMNPlane id="BPMNPlane_OrderFulfilment" bpmnElement="Collaboration_OrderFulfilment">
+      <bpmndi:BPMNShape id="Participant_Retailer_di" bpmnElement="Participant_Retailer" isHorizontal="true">
+        <dc:Bounds x="80" y="60" width="1300" height="520" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="Lane_Sales_di" bpmnElement="Lane_Sales" isHorizontal="true">
+        <dc:Bounds x="80" y="60" width="1300" height="130" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="Lane_Warehouse_di" bpmnElement="Lane_Warehouse" isHorizontal="true">
+        <dc:Bounds x="80" y="190" width="1300" height="130" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="Lane_Finance_di" bpmnElement="Lane_Finance" isHorizontal="true">
+        <dc:Bounds x="80" y="320" width="1300" height="130" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="Lane_Exceptions_di" bpmnElement="Lane_Exceptions" isHorizontal="true">
+        <dc:Bounds x="80" y="450" width="1300" height="130" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="Start_OrderPlaced_di" bpmnElement="Start_OrderPlaced">
+        <dc:Bounds x="140" y="107" width="36" height="36" />
+        <bpmndi:BPMNLabel>
+          <dc:Bounds x="100" y="150" width="116" height="27" />
+        </bpmndi:BPMNLabel>
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="Task_ValidateOrder_di" bpmnElement="Task_ValidateOrder">
+        <dc:Bounds x="230" y="85" width="100" height="80" />
+        <bpmndi:BPMNLabel />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="Gateway_Stock_di" bpmnElement="Gateway_Stock" isMarkerVisible="true">
+        <dc:Bounds x="380" y="100" width="50" height="50" />
+        <bpmndi:BPMNLabel>
+          <dc:Bounds x="360" y="155" width="90" height="27" />
+        </bpmndi:BPMNLabel>
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="Task_ReserveStock_di" bpmnElement="Task_ReserveStock">
+        <dc:Bounds x="480" y="215" width="100" height="80" />
+        <bpmndi:BPMNLabel />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="Task_PickPack_di" bpmnElement="Task_PickPack">
+        <dc:Bounds x="630" y="215" width="100" height="80" />
+        <bpmndi:BPMNLabel />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="Task_BookCarrier_di" bpmnElement="Task_BookCarrier">
+        <dc:Bounds x="780" y="215" width="100" height="80" />
+        <bpmndi:BPMNLabel />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="Task_ChargePayment_di" bpmnElement="Task_ChargePayment">
+        <dc:Bounds x="930" y="345" width="100" height="80" />
+        <bpmndi:BPMNLabel />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="Gateway_Payment_di" bpmnElement="Gateway_Payment" isMarkerVisible="true">
+        <dc:Bounds x="1080" y="360" width="50" height="50" />
+        <bpmndi:BPMNLabel>
+          <dc:Bounds x="1050" y="415" width="110" height="27" />
+        </bpmndi:BPMNLabel>
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="Task_SendConfirmation_di" bpmnElement="Task_SendConfirmation">
+        <dc:Bounds x="1160" y="85" width="110" height="80" />
+        <bpmndi:BPMNLabel />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="End_Fulfilled_di" bpmnElement="End_Fulfilled">
+        <dc:Bounds x="1320" y="107" width="36" height="36" />
+        <bpmndi:BPMNLabel>
+          <dc:Bounds x="1295" y="150" width="90" height="27" />
+        </bpmndi:BPMNLabel>
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="Task_NotifyBackorder_di" bpmnElement="Task_NotifyBackorder">
+        <dc:Bounds x="480" y="475" width="120" height="80" />
+        <bpmndi:BPMNLabel />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="End_Backordered_di" bpmnElement="End_Backordered">
+        <dc:Bounds x="650" y="497" width="36" height="36" />
+        <bpmndi:BPMNLabel>
+          <dc:Bounds x="625" y="540" width="90" height="27" />
+        </bpmndi:BPMNLabel>
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="Task_RefundAndNotify_di" bpmnElement="Task_RefundAndNotify">
+        <dc:Bounds x="950" y="475" width="110" height="80" />
+        <bpmndi:BPMNLabel />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="End_Cancelled_di" bpmnElement="End_Cancelled">
+        <dc:Bounds x="1110" y="497" width="36" height="36" />
+        <bpmndi:BPMNLabel>
+          <dc:Bounds x="1085" y="540" width="90" height="27" />
+        </bpmndi:BPMNLabel>
+      </bpmndi:BPMNShape>
+
+      <bpmndi:BPMNEdge id="Flow_1_OrderPlaced_di" bpmnElement="Flow_1_OrderPlaced">
+        <di:waypoint x="176" y="125" />
+        <di:waypoint x="230" y="125" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="Flow_2_OrderValidated_di" bpmnElement="Flow_2_OrderValidated">
+        <di:waypoint x="330" y="125" />
+        <di:waypoint x="380" y="125" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="Flow_3_StockYes_di" bpmnElement="Flow_3_StockYes">
+        <di:waypoint x="405" y="150" />
+        <di:waypoint x="405" y="255" />
+        <di:waypoint x="480" y="255" />
+        <bpmndi:BPMNLabel>
+          <dc:Bounds x="409" y="178" width="20" height="14" />
+        </bpmndi:BPMNLabel>
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="Flow_4_StockNo_di" bpmnElement="Flow_4_StockNo">
+        <di:waypoint x="430" y="125" />
+        <di:waypoint x="455" y="125" />
+        <di:waypoint x="455" y="515" />
+        <di:waypoint x="480" y="515" />
+        <bpmndi:BPMNLabel>
+          <dc:Bounds x="459" y="140" width="20" height="14" />
+        </bpmndi:BPMNLabel>
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="Flow_5_StockReserved_di" bpmnElement="Flow_5_StockReserved">
+        <di:waypoint x="580" y="255" />
+        <di:waypoint x="630" y="255" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="Flow_6_Packed_di" bpmnElement="Flow_6_Packed">
+        <di:waypoint x="730" y="255" />
+        <di:waypoint x="780" y="255" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="Flow_7_CarrierBooked_di" bpmnElement="Flow_7_CarrierBooked">
+        <di:waypoint x="880" y="255" />
+        <di:waypoint x="905" y="255" />
+        <di:waypoint x="905" y="385" />
+        <di:waypoint x="930" y="385" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="Flow_8_PaymentCharged_di" bpmnElement="Flow_8_PaymentCharged">
+        <di:waypoint x="1030" y="385" />
+        <di:waypoint x="1080" y="385" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="Flow_9_PaymentYes_di" bpmnElement="Flow_9_PaymentYes">
+        <di:waypoint x="1105" y="360" />
+        <di:waypoint x="1105" y="125" />
+        <di:waypoint x="1160" y="125" />
+        <bpmndi:BPMNLabel>
+          <dc:Bounds x="1109" y="240" width="20" height="14" />
+        </bpmndi:BPMNLabel>
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="Flow_10_PaymentNo_di" bpmnElement="Flow_10_PaymentNo">
+        <di:waypoint x="1130" y="385" />
+        <di:waypoint x="1140" y="385" />
+        <di:waypoint x="1140" y="515" />
+        <di:waypoint x="1060" y="515" />
+        <bpmndi:BPMNLabel>
+          <dc:Bounds x="1110" y="430" width="20" height="14" />
+        </bpmndi:BPMNLabel>
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="Flow_11_Confirmed_di" bpmnElement="Flow_11_Confirmed">
+        <di:waypoint x="1270" y="125" />
+        <di:waypoint x="1320" y="125" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="Flow_12_Backordered_di" bpmnElement="Flow_12_Backordered">
+        <di:waypoint x="600" y="515" />
+        <di:waypoint x="650" y="515" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="Flow_13_Cancelled_di" bpmnElement="Flow_13_Cancelled">
+        <di:waypoint x="1060" y="515" />
+        <di:waypoint x="1110" y="515" />
+      </bpmndi:BPMNEdge>
+    </bpmndi:BPMNPlane>
+  </bpmndi:BPMNDiagram>
+</bpmn:definitions>

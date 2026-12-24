@@ -1,0 +1,127 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<definitions xmlns="https://www.omg.org/spec/DMN/20191111/MODEL/" xmlns:dmndi="https://www.omg.org/spec/DMN/20191111/DMNDI/" xmlns:dc="http://www.omg.org/spec/DMN/20180521/DC/" xmlns:di="http://www.omg.org/spec/DMN/20180521/DI/" xmlns:feel="https://www.omg.org/spec/DMN/20180521/FEEL/" id="Definitions_ExpenseApproval" name="Expense claim approval" namespace="http://flow.local/dmn/expense-approval">
+  <inputData id="InputData_ExpenseAmount" name="Expense amount" />
+  <inputData id="InputData_Category" name="Category" />
+  <inputData id="InputData_ReceiptAttached" name="Receipt attached" />
+
+  <decision id="Decision_ApprovalRoute" name="Approval route">
+    <informationRequirement id="InfoReq_Amount">
+      <requiredInput href="#InputData_ExpenseAmount" />
+    </informationRequirement>
+    <informationRequirement id="InfoReq_Category">
+      <requiredInput href="#InputData_Category" />
+    </informationRequirement>
+    <informationRequirement id="InfoReq_Receipt">
+      <requiredInput href="#InputData_ReceiptAttached" />
+    </informationRequirement>
+    <decisionTable id="DecisionTable_ApprovalRoute" hitPolicy="UNIQUE">
+      <input id="InputClause_Amount" label="Expense amount">
+        <inputExpression id="LiteralExpression_Amount" typeRef="number">
+          <text>expenseAmount</text>
+        </inputExpression>
+      </input>
+      <input id="InputClause_Category" label="Category">
+        <inputExpression id="LiteralExpression_Category" typeRef="string">
+          <text>category</text>
+        </inputExpression>
+      </input>
+      <input id="InputClause_Receipt" label="Receipt attached">
+        <inputExpression id="LiteralExpression_Receipt" typeRef="boolean">
+          <text>receiptAttached</text>
+        </inputExpression>
+      </input>
+      <output id="OutputClause_Approver" name="approver" label="Approver" typeRef="string" />
+      <output id="OutputClause_AutoApprove" name="autoApprove" label="Auto-approved" typeRef="boolean" />
+      <rule id="DecisionRule_1">
+        <inputEntry id="UnaryTests_1"><text>&lt; 50</text></inputEntry>
+        <inputEntry id="UnaryTests_2"><text>-</text></inputEntry>
+        <inputEntry id="UnaryTests_3"><text>true</text></inputEntry>
+        <outputEntry id="LiteralExpression_1"><text>"Auto-approved"</text></outputEntry>
+        <outputEntry id="LiteralExpression_2"><text>true</text></outputEntry>
+      </rule>
+      <rule id="DecisionRule_2">
+        <inputEntry id="UnaryTests_4"><text>&lt; 50</text></inputEntry>
+        <inputEntry id="UnaryTests_5"><text>-</text></inputEntry>
+        <inputEntry id="UnaryTests_6"><text>false</text></inputEntry>
+        <outputEntry id="LiteralExpression_3"><text>"Line manager"</text></outputEntry>
+        <outputEntry id="LiteralExpression_4"><text>false</text></outputEntry>
+      </rule>
+      <rule id="DecisionRule_3">
+        <inputEntry id="UnaryTests_7"><text>[50..500]</text></inputEntry>
+        <inputEntry id="UnaryTests_8"><text>-</text></inputEntry>
+        <inputEntry id="UnaryTests_9"><text>-</text></inputEntry>
+        <outputEntry id="LiteralExpression_5"><text>"Line manager"</text></outputEntry>
+        <outputEntry id="LiteralExpression_6"><text>false</text></outputEntry>
+      </rule>
+      <rule id="DecisionRule_4">
+        <inputEntry id="UnaryTests_10"><text>&gt; 500</text></inputEntry>
+        <inputEntry id="UnaryTests_11"><text>-</text></inputEntry>
+        <inputEntry id="UnaryTests_12"><text>-</text></inputEntry>
+        <outputEntry id="LiteralExpression_7"><text>"Finance director"</text></outputEntry>
+        <outputEntry id="LiteralExpression_8"><text>false</text></outputEntry>
+      </rule>
+    </decisionTable>
+  </decision>
+
+  <decision id="Decision_ApprovedAmount" name="Approved amount">
+    <informationRequirement id="InfoReq_Amount2">
+      <requiredInput href="#InputData_ExpenseAmount" />
+    </informationRequirement>
+    <informationRequirement id="InfoReq_Receipt2">
+      <requiredInput href="#InputData_ReceiptAttached" />
+    </informationRequirement>
+    <literalExpression id="LiteralExpression_ApprovedAmount" label="Approved amount">
+      <text>if receiptAttached then expenseAmount else expenseAmount - 25</text>
+    </literalExpression>
+  </decision>
+
+  <dmndi:DMNDI>
+    <dmndi:DMNDiagram id="DMNDiagram_ExpenseApproval">
+      <dmndi:DMNShape id="DMNShape_ExpenseAmount" dmnElementRef="InputData_ExpenseAmount">
+        <dc:Bounds x="70" y="140" width="140" height="51" />
+      </dmndi:DMNShape>
+      <dmndi:DMNShape id="DMNShape_Category" dmnElementRef="InputData_Category">
+        <dc:Bounds x="70" y="240" width="140" height="51" />
+      </dmndi:DMNShape>
+      <dmndi:DMNShape id="DMNShape_ReceiptAttached" dmnElementRef="InputData_ReceiptAttached">
+        <dc:Bounds x="70" y="340" width="140" height="51" />
+      </dmndi:DMNShape>
+      <dmndi:DMNShape id="DMNShape_ApprovalRoute" dmnElementRef="Decision_ApprovalRoute">
+        <dc:Bounds x="320" y="115" width="200" height="80" />
+        <dmndi:DMNLabel id="DMNLabel_ApprovalRoute" />
+      </dmndi:DMNShape>
+      <dmndi:DMNShape id="DMNShape_ApprovedAmount" dmnElementRef="Decision_ApprovedAmount">
+        <dc:Bounds x="320" y="295" width="200" height="80" />
+        <dmndi:DMNLabel id="DMNLabel_ApprovedAmount" />
+      </dmndi:DMNShape>
+      <dmndi:DMNEdge id="DMNEdge_Amount_Route" dmnElementRef="InfoReq_Amount">
+        <di:waypoint x="210" y="165" />
+        <di:waypoint x="320" y="165" />
+      </dmndi:DMNEdge>
+      <dmndi:DMNEdge id="DMNEdge_Category_Route" dmnElementRef="InfoReq_Category">
+        <di:waypoint x="210" y="265" />
+        <di:waypoint x="265" y="265" />
+        <di:waypoint x="265" y="185" />
+        <di:waypoint x="320" y="185" />
+      </dmndi:DMNEdge>
+      <dmndi:DMNEdge id="DMNEdge_Receipt_Route" dmnElementRef="InfoReq_Receipt">
+        <di:waypoint x="210" y="365" />
+        <di:waypoint x="265" y="365" />
+        <di:waypoint x="265" y="195" />
+        <di:waypoint x="320" y="195" />
+      </dmndi:DMNEdge>
+      <dmndi:DMNEdge id="DMNEdge_Amount_Approved" dmnElementRef="InfoReq_Amount2">
+        <di:waypoint x="210" y="160" />
+        <di:waypoint x="285" y="160" />
+        <di:waypoint x="285" y="335" />
+        <di:waypoint x="320" y="335" />
+      </dmndi:DMNEdge>
+      <dmndi:DMNEdge id="DMNEdge_Receipt_Approved" dmnElementRef="InfoReq_Receipt2">
+        <di:waypoint x="210" y="370" />
+        <di:waypoint x="270" y="370" />
+        <di:waypoint x="270" y="350" />
+        <di:waypoint x="320" y="350" />
+      </dmndi:DMNEdge>
+    </dmndi:DMNDiagram>
+  </dmndi:DMNDI>
+</definitions>

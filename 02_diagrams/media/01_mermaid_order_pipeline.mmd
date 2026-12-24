@@ -1,0 +1,35 @@
+flowchart LR
+    subgraph Storefront["Storefront"]
+        cart["Add to cart"] --> checkout["Checkout"]
+    end
+
+    subgraph Operations["Order operations"]
+        validate{"Stock & payment OK?"}
+        reserve["Reserve inventory"]
+        pick["Pick & pack"]
+        address{"Address valid?"}
+        confirm["Confirm order"]
+        cancel["Cancel and notify"]
+    end
+
+    subgraph Delivery["Delivery"]
+        handover["Hand to carrier"] --> shipped(["Shipment on its way"])
+    end
+
+    checkout --> validate
+    validate -- Yes --> reserve --> pick --> address
+    validate -- No --> cancel
+    address -- Yes --> confirm --> handover
+    address -- Needs fix --> checkout
+
+    classDef entry fill:#e0f2fe,stroke:#0284c7,color:#0c4a6e
+    classDef step fill:#f8fafc,stroke:#64748b,color:#0f172a
+    classDef decision fill:#fef3c7,stroke:#d97706,color:#78350f
+    classDef success fill:#dcfce7,stroke:#16a34a,color:#14532d
+    classDef stop fill:#fee2e2,stroke:#dc2626,color:#7f1d1d
+
+    class cart,checkout entry
+    class reserve,pick,confirm,handover step
+    class validate,address decision
+    class shipped success
+    class cancel stop

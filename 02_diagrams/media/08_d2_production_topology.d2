@@ -1,0 +1,96 @@
+direction: right
+
+users: "Storefront users" {
+  shape: person
+  style.fill: "#fff7ed"
+  style.stroke: "#fb923c"
+}
+
+edge: "Edge network" {
+  style.fill: "#f8fafc"
+  style.stroke: "#94a3b8"
+
+  cdn: CDN {
+    shape: cloud
+    style.fill: "#e0f2fe"
+    style.stroke: "#0284c7"
+  }
+  waf: WAF {
+    shape: hexagon
+    style.fill: "#e0f2fe"
+    style.stroke: "#0284c7"
+  }
+  lb: "Load balancer" {
+    shape: hexagon
+    style.fill: "#e0f2fe"
+    style.stroke: "#0284c7"
+  }
+  cdn -> waf -> lb
+}
+
+app: "Commerce platform" {
+  style.fill: "#f8fafc"
+  style.stroke: "#94a3b8"
+
+  gateway: "API gateway" {
+    shape: hexagon
+    style.fill: "#ede9fe"
+    style.stroke: "#7c3aed"
+  }
+  catalogue: "Catalogue service"
+  checkout: "Checkout service"
+  orders: "Order service"
+  payments: "Payment service"
+  search: "Search service"
+  bus: "Event bus" {
+    shape: queue
+    style.fill: "#fef3c7"
+    style.stroke: "#d97706"
+  }
+
+  gateway -> catalogue: products
+  gateway -> checkout: checkout
+  gateway -> orders: status
+  gateway -> search: queries
+  checkout -> catalogue: prices
+  checkout -> payments: charge
+  checkout -> orders: place
+  orders -> bus: order events
+  payments -> bus: payment events
+}
+
+data: "Data stores" {
+  style.fill: "#f0fdf4"
+  style.stroke: "#86efac"
+
+  db: PostgreSQL {
+    shape: cylinder
+    style.fill: "#dcfce7"
+    style.stroke: "#16a34a"
+  }
+  cache: Redis {
+    shape: cylinder
+    style.fill: "#dcfce7"
+    style.stroke: "#16a34a"
+  }
+  index: OpenSearch {
+    shape: cylinder
+    style.fill: "#dcfce7"
+    style.stroke: "#16a34a"
+  }
+  bucket: "Object storage" {
+    shape: cylinder
+    style.fill: "#dcfce7"
+    style.stroke: "#16a34a"
+  }
+}
+
+users -> edge.cdn: HTTPS
+edge.lb -> app.gateway: routes
+app.gateway -> data.cache: sessions
+app.catalogue -> data.db: product data
+app.catalogue -> data.index: index updates
+app.catalogue -> data.bucket: image URLs
+app.search -> data.index: search queries
+app.orders -> data.db: order state
+app.payments -> data.db: payment records

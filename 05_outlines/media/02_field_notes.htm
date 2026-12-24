@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Field notes — Meridian regional visits</title>
+<style>
+  body { margin: 0; font-family: "Segoe UI", Arial, sans-serif; color: #0f172a; background: #f8fafc; }
+  .slide { display: none; padding: 40px 48px; max-width: 900px; margin: 0 auto; background: #fff; min-height: 540px; }
+  .slide.active { display: block; }
+  .kicker { font-size: 12px; letter-spacing: .12em; text-transform: uppercase; color: #0d9488; font-weight: 700; margin-bottom: 14px; }
+  h1 { font-size: 32px; margin: 0 0 14px; }
+  p { font-size: 16px; line-height: 1.65; color: #475569; }
+  .highlight { background: #f0fdfa; border: 1px solid #99f6e4; border-radius: 12px; padding: 16px 20px; color: #115e59; }
+  footer { margin-top: 28px; padding-top: 12px; border-top: 1px solid #e2e8f0; font-size: 12px; color: #64748b; }
+  img { width: 92px; height: 92px; float: right; margin: 4px 0 12px 20px; }
+</style>
+</head>
+<body>
+<!-- 1 -->
+<section class="slide active">
+  <img src="03_outline_mark.svg" alt="Meridian compass mark">
+  <div class="kicker">Field notes · North region</div>
+  <h1>A quiet morning at the Doncaster fulfilment centre</h1>
+  <p>Two hours on the pick floor, one coffee with the shift lead, and a clear picture of why peak week held together.</p>
+  <p class="highlight">Best idea heard: pre-printing carrier labels during the packing shift cut handover time by eleven minutes.</p>
+  <footer>Visit 1 of 3 · notes by the operations team</footer>
+</section>
+
+<!-- 2 -->
+<section class="slide">
+  <div class="kicker">Field notes · South region</div>
+  <h1>What customers told the support desk</h1>
+  <p>Twelve calls about order changes, nine resolved before the carrier picked up the parcel. The remaining three needed a simple resend of the tracking link.</p>
+  <div class="highlight">Follow-up: add a one-click resend to the order status panel.</div>
+  <footer>Visit 2 of 3 · notes by the support team</footer>
+</section>
+
+<!-- 3 -->
+<section class="slide">
+  <div class="kicker">Field notes · East region</div>
+  <h1>The last mile is a local habit</h1>
+  <p>Customers in the East prefer a 90-minute delivery window over same-day speed. The team logs each request in the same shared note so routing can be tuned next quarter.</p>
+  <div class="highlight">Try next: give the delivery team a shared checklist for timed slots.</div>
+  <footer>Visit 3 of 3 · notes by the delivery team</footer>
+</section>
+<script>
+(function () {
+  var slides = document.querySelectorAll('.slide');
+  function show() {
+    var n = (parseInt(location.hash.slice(1), 10) || 1) - 1;
+    slides.forEach(function (s, k) { s.classList.toggle('active', k === n); });
+  }
+  window.addEventListener('hashchange', show);
+  show();
+})();
+</script>
+</body>
+</html>

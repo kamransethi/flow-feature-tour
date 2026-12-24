@@ -1,0 +1,20 @@
+sequenceDiagram
+    autonumber
+    actor Author
+    participant Editor as Flow editor
+    participant Engine as Diagram engine
+    participant CDN as Preview CDN
+
+    Author->>Editor: Save a note with a diagram
+    Editor->>Editor: Check Markdown and diagram source
+    alt Built-in diagram
+        Editor->>Engine: Render Mermaid or OpenFlowKit
+        Engine-->>Editor: SVG preview
+    else CLI-backed diagram
+        Editor->>Engine: Render D2 or Graphviz via CLI
+        Engine-->>Editor: SVG or line diagnostics
+        Editor-->>Author: Show error card with line hints
+    end
+    Editor->>CDN: Publish the exported HTML
+    CDN-->>Author: Shareable preview link
+    Note over Editor,CDN: The Markdown source stays clean and portable

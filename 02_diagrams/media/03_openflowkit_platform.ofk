@@ -1,0 +1,66 @@
+%% ofk 1
+architecture
+title: Meridian Commerce Platform
+
+model {
+  customer = person "Customer" [icon: tabler/user, desc: "Shops, buys and tracks orders"]
+  support = person "Support agent" [icon: tabler/headset, desc: "Handles returns and order changes"]
+  engineer = person "Platform engineer" [icon: tabler/terminal-2, desc: "Operates and releases the platform"]
+
+  meridian = system "Meridian Commerce Platform" {
+    storefront = container "Storefront" [icon: tech/react, tech: Next.js, desc: "Product pages, cart and checkout UI"]
+    gateway = container "API gateway" [tech: Envoy, desc: "Routing, authentication and rate limits"]
+    catalogue = container "Catalogue service" [tech: Node.js, desc: "Products, prices and availability"]
+    checkout = container "Checkout service" [tech: Go, desc: "Cart validation, totals and order placement"]
+    orders = container "Order service" [tech: Java, desc: "Order lifecycle and fulfilment state"]
+    payments = container "Payment service" [tech: Kotlin, desc: "Payment intents, retries and refunds"]
+    inventory = container "Inventory service" [tech: Go, desc: "Stock reservations and replenishment"]
+    search = container "Search service" [tech: OpenSearch, desc: "Product search and recommendations"]
+    notifications = container "Notification service" [tech: Node.js, desc: "Email and push messages"]
+    bus = queue "Event bus" [tech: Kafka, desc: "Order, stock and payment events"]
+    cache = store "Session cache" [tech: Redis, desc: "Sessions, carts and hot product data"]
+    db = store "Commerce database" [tech: PostgreSQL, desc: "Orders, payments and customers"]
+    index = store "Product index" [tech: OpenSearch, desc: "Searchable product catalogue"]
+    assets = store "Media bucket" [tech: S3, desc: "Product images and downloadable assets"]
+  }
+
+  payments_ext = external "Payment provider" [icon: tabler/credit-card, desc: "Card authorisation, capture and refunds"]
+  delivery_ext = external "Carrier network" [icon: tabler/truck-delivery, desc: "Labels, tracking and delivery updates"]
+  email_ext = external "Email and push" [icon: tabler/mail, desc: "Transactional message delivery"]
+  tax_ext = external "Tax engine" [icon: tabler/calculator, desc: "VAT and sales tax by destination"]
+
+  customer -> meridian.storefront : browses and buys
+  support -> meridian.orders : edits and refunds orders
+  engineer -> meridian.gateway : deploys and monitors
+
+  meridian.storefront -> meridian.gateway : API calls [tech: "HTTPS / JSON"]
+  meridian.gateway -> meridian.catalogue : products
+  meridian.gateway -> meridian.checkout : carts and checkout
+  meridian.gateway -> meridian.orders : order status
+  meridian.gateway -> meridian.search : search queries
+  meridian.gateway -> meridian.cache : sessions
+  meridian.checkout -> meridian.catalogue : price checks
+  meridian.checkout -> meridian.inventory : reserve stock
+  meridian.checkout -> meridian.payments : create payment
+  meridian.checkout -> meridian.orders : place order
+  meridian.checkout -> tax_ext : tax quote [tech: REST]
+  meridian.payments -> payments_ext : authorize and capture [tech: "HTTPS / API"]
+  meridian.catalogue -> meridian.db : reads products
+  meridian.catalogue -> meridian.assets : image URLs
+  meridian.catalogue -> meridian.index : updates index
+  meridian.search -> meridian.index : queries
+  meridian.orders -> meridian.db : order state
+  meridian.orders -> meridian.bus : order events
+  meridian.inventory -> meridian.bus : stock events
+  meridian.payments -> meridian.bus : payment events
+  meridian.bus -> meridian.notifications : sends notifications
+  meridian.bus -> meridian.orders : fulfilment updates
+  meridian.notifications -> email_ext : sends messages
+  meridian.orders -> delivery_ext : books delivery [tech: "HTTPS / API"]
+  meridian.inventory -> meridian.db : stock levels
+}
+
+views {
+  view container of meridian
+  view context of meridian
+}
